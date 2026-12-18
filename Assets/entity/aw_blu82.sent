@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "4b508c04-c480-430d-9fd3-72d70ae41742",
+    "Path": "entity/aw_blu82.prefab"
+  },
+  "Title": "AW · BLU-82",
+  "Description": "Срабатывает от сильного удара без нажатия E. Двойной импульс",
+  "Category": "Aftershock Warheads/Двойной импульс",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

@@ -1,0 +1,18 @@
+var scene=Game.ActiveScene;foreach(var o in scene.GetAllObjects(true).Where(x=>x.Name=="AW preview").ToArray())o.Destroy();
+var p=Player.FindLocalPlayer();if(!p.IsValid())return "no player";var pc=p.Controller;
+var trials=new Dictionary<string,GameObject>(); int i=0;
+foreach(var id in new[]{"hvar","aim","sparrow","r17","type4","tim","sm2","harpoon","tomahawk","taepodong","falcon"}){
+var sent=ResourceLibrary.Get<ScriptedEntity>("entity/aw_"+id+".sent");
+var go=GameObject.Clone(sent.Prefab,new CloneConfig {Transform=new Transform(p.EyeTransform.Position+new Vector3(550,-1600+i*320,2700),Rotation.Identity)});
+go.NetworkSpawn();trials[id]=go;i++;}
+await Task.Delay(320);
+var reports=new List<string>();var start=Time.Now;
+foreach(var (id,go) in trials){
+var body=go.GetComponent<Rigidbody>(); body.MotionEnabled=false; body.Velocity=Vector3.Zero;
+var c=go.GetComponents<Component>().First(x=>x.GetType().Name=="ArcadeCharge");
+var ok=((Component.IPressable)c).Press(new Component.IPressable.Event {Source=pc,Ray=p.EyeTransform.ForwardRay});
+if(!ok)reports.Add(id+" didn't fire");}
+foreach(float target in new[]{.62f,1.005f,1.515f,2.805f}){
+while(Time.Now-start<target)await Task.Delay(5);
+reports.Add((Time.Now-start).ToString("F3")+" "+string.Join(" ",trials.Select(t=>t.Key+"="+(t.Value.IsValid()?t.Value.GetComponent<Rigidbody>().Velocity.x.ToString("F0"):"gone"))));}
+foreach(var g in trials.Values)if(g.IsValid())g.Destroy();return reports;

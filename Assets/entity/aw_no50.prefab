@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "bc78b2f2-d05f-4ff8-aa22-180098542942",
+    "__version": 2,
+    "Name": "No.50",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "99141642-8088-4aeb-acde-d0878ce7af1a",
+        "__enabled": true,
+        "Model": "entity/airframes/no50.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "3f8ff4f8-2f6d-49a9-ace2-f73df7f5770c",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 500,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "blast",
+        "Radius": 2850,
+        "Power": 6000,
+        "Push": 1.881,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 1,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

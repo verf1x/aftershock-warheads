@@ -1,0 +1,5 @@
+Geiger counter clicks (EXTREME) by cookies+policy
+https://freesound.org/people/cookies%2Bpolicy/sounds/555921/
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+tick0.wav, tick1.wav, tick2.wav are short, gain-adjusted excerpts of the recording.
+plume0.png and plume1.png were rendered by smoke.cjs for Arcade Warheads.

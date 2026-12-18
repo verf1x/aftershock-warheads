@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "a4bc8b06-9ec1-4775-a7b8-c426707a338a",
+    "__version": 2,
+    "Name": "Tannerite",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "935735e0-83c6-4e6f-a8a6-7868a5c8ef0a",
+        "__enabled": true,
+        "Model": "entity/airframes/tannerite.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "e2a68c10-68e7-4a62-abfb-d91a0903ed47",
+        "__enabled": true,
+        "ArmDelay": 0,
+        "MaxDelay": 0,
+        "Timer": 0,
+        "Impact": 0,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": true,
+        "Mode": "blast",
+        "Radius": 900,
+        "Power": 150,
+        "Push": 1.342,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 0.3,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

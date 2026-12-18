@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "f348d85b-0df3-4d68-89c0-f34ae86807f4",
+    "Path": "entity/aw_fab5000.prefab"
+  },
+  "Title": "AW · FAB-5000",
+  "Description": "Срабатывает от сильного удара без нажатия E. Одиночный взрыв",
+  "Category": "Aftershock Warheads/Одиночный взрыв",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "4ec3a481-03a7-47c7-94b0-2a40f78d8e7e",
+    "Path": "entity/aw_harpoon.prefab"
+  },
+  "Title": "AW · AGM-84 Harpoon/SLAM",
+  "Description": "E — Запуск. Полёт по прямой",
+  "Category": "Aftershock Warheads/Ракеты",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

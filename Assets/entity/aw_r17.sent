@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "26fc596b-5471-4089-bc50-6e3097983a12",
+    "Path": "entity/aw_r17.prefab"
+  },
+  "Title": "AW · R-17 Elbrus",
+  "Description": "E — Запуск. Полёт по прямой",
+  "Category": "Aftershock Warheads/Ракеты",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

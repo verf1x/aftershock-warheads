@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "dfa128cd-228e-4ea0-a9b8-68f41c71a3d1",
+    "__version": 2,
+    "Name": "IED",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "e3bf0f2b-dd78-4961-a812-eadc139d7c8d",
+        "__enabled": true,
+        "Model": "entity/airframes/c4.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "c5154499-3d5d-4bd9-a809-df3563b0face",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": 3,
+        "Impact": 0,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "blast",
+        "Radius": 900,
+        "Power": 150,
+        "Push": 1.342,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 0.3,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

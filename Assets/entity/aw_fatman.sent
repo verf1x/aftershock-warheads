@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "b57298c9-692c-46ac-b24e-08d49aeefdf3",
+    "Path": "entity/aw_fatman.prefab"
+  },
+  "Title": "AW · Mark-3 Fat Man (Salted)",
+  "Description": "Срабатывает от сильного удара без нажатия E. Повторные импульсы",
+  "Category": "Aftershock Warheads/Повторные импульсы",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

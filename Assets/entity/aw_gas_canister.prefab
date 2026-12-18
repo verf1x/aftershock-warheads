@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "4651b69e-3ad0-46ce-a9d0-0d534b01870b",
+    "__version": 2,
+    "Name": "Gas Canister",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "6a05d186-7bc0-41ed-ade1-fe2eae7145cd",
+        "__enabled": true,
+        "Model": "entity/airframes/gas_canister.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "2dc6269f-50b6-4502-a85c-306b4f88519b",
+        "__enabled": true,
+        "ArmDelay": 0,
+        "MaxDelay": 0,
+        "Timer": 1,
+        "Impact": 0,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "blast",
+        "Radius": 600,
+        "Power": 100,
+        "Push": 1.247,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 0.3,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

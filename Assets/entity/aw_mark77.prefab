@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "58564e2a-c24b-41c1-a479-0c060a35b4f6",
+    "__version": 2,
+    "Name": "Mk-77",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "99314505-30ed-444a-af61-1189b52cba82",
+        "__enabled": true,
+        "Model": "entity/airframes/mark77.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "0660f371-f715-419c-aa7b-4b1f2b6233e0",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 500,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "fire",
+        "Radius": 2500,
+        "Power": 16000,
+        "Push": 1.641,
+        "Pulses": 1,
+        "Interval": 0.62,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 1,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

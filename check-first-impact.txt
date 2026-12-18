@@ -1,0 +1,36 @@
+var scene = Game.ActiveScene;
+var items = ResourceLibrary.GetAll<ScriptedEntity>().Where(x=>x.Category?.Contains("Aftershock Warheads")==true).OrderBy(x=>x.Title).ToArray();
+var failures = new List<string>();
+int triggered=0, protectedCount=0, contacts=0;
+var start=new Vector3(4850,2500,4000);
+var ground=scene.Trace.Ray(start,start-Vector3.Up*8000).WithoutTags("trigger").Run();
+if(!ground.Hit)return "No floor";
+foreach(var item in items)
+{
+    var go=GameObject.Clone(item.Prefab,new CloneConfig {Transform=new Transform(ground.EndPosition+Vector3.Up*245,Rotation.From(new Angles(24,0,0)))});
+    go.NetworkSpawn();
+    try
+    {
+        await Task.Delay(45);
+        var body=go.GetComponent<Rigidbody>();
+        var c=go.GetComponents<Component>().First(x=>x.GetType().Name=="ArcadeCharge");
+        var t=c.GetType();
+        bool impact=(float)t.GetProperty("Impact").GetValue(c)>0 && !(bool)t.GetProperty("Rocket").GetValue(c) && !(bool)t.GetProperty("ManualOnly").GetValue(c);
+        // Keep consecutive drops independent, leaving the fuse settings untouched.
+        t.GetProperty("Radius").SetValue(c,65f);
+        t.GetProperty("Power").SetValue(c,1f);
+        t.GetProperty("Push").SetValue(c,0f);
+        int hits=0;
+        var monitor=go.AddComponent<Sandbox.ActionGraphs.CollisionActionComponent>();
+        monitor.CollisionStart=hit=>hits++;
+        body.Velocity=new Vector3(450,0,-1550);
+        for(int i=0;i<35 && go.IsValid() && hits==0;i++) await Task.Delay(12);
+        await Task.Delay(40);
+        bool fired=!go.IsValid()||(bool)t.GetProperty("Spent").GetValue(c);
+        if(hits>0)contacts++;
+        if(fired)triggered++;else protectedCount++;
+        if(hits==0 || fired!=impact || (impact && hits!=1))failures.Add($"{item.Title} hits={hits} expected={impact} fired={fired}");
+    }
+    finally { if(go.IsValid())go.Destroy(); }
+}
+return new{count=items.Length,contacts,triggered,protectedCount,failures};

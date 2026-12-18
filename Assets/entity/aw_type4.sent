@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "cb6a556a-7945-4d82-80b4-3d1e98db26ee",
+    "Path": "entity/aw_type4.prefab"
+  },
+  "Title": "AW · Type 4",
+  "Description": "E — Запуск. Одиночный взрыв",
+  "Category": "Aftershock Warheads/Ракеты",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

@@ -1,0 +1,13 @@
+var items=ResourceLibrary.GetAll<ScriptedEntity>().Where(x=>x.Category?.Contains("Aftershock Warheads")==true).ToArray();
+var bad=new List<string>();var models=new HashSet<string>();int rockets=0;
+foreach(var s in items){
+if(s.Prefab==null || !string.IsNullOrEmpty(s.RequiredMount)){bad.Add(s.Title+" mount/prefab");continue;}
+var obj=s.Prefab.GetScene();var m=obj.GetComponentInChildren<Prop>()?.Model;
+if(!m.IsValid()||m.IsError||m.Physics==null||!m.Physics.Parts.Any()||!m.Name.StartsWith("entity/airframes/")||m.Materials.Any(x=>!x.IsValid()||x.IsError)){bad.Add(s.Title+" model");continue;}
+models.Add(m.Name);
+var c=obj.GetComponentsInChildren<Component>().FirstOrDefault(x=>x.GetType().Name=="ArcadeCharge");
+if(c==null){bad.Add(s.Title+" script");continue;}
+if((bool)c.GetType().GetProperty("Rocket").GetValue(c)){
+rockets++;if(m.Bounds.Size.x<=m.Bounds.Size.y||(float)c.GetType().GetProperty("Speed").GetValue(c)<=0)bad.Add(s.Title+" flight");}
+}
+return new{entities=items.Length,models=models.Count,rockets,bad};

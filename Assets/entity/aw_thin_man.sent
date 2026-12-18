@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "4a50b6e3-150b-431e-90ff-efd084e717d7",
+    "Path": "entity/aw_thin_man.prefab"
+  },
+  "Title": "AW · Mark-2 Thin Man",
+  "Description": "Срабатывает от сильного удара без нажатия E. Повторные импульсы",
+  "Category": "Aftershock Warheads/Повторные импульсы",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

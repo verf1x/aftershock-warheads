@@ -1,0 +1,45 @@
+var scene=Game.ActiveScene;
+var player=Player.FindLocalPlayer();
+if(!player.IsValid()||scene.Name!="Flatgrass")return "Use disposable Flatgrass";
+var count=4;
+var detonate=true;
+var sent=ResourceLibrary.Get<ScriptedEntity>("entity/aw_fatman_norm.sent");
+var charges=new List<Component>();
+var start=player.WorldPosition.WithZ(0);
+var f=player.EyeTransform.ForwardRay.Forward.WithZ(0).Normal;
+for(int i=0;i<count;i++){
+    var pos=start+f*14000+Vector3.Cross(f,Vector3.Up)*((i-(count-1)*.5f)*3000);
+    var floor=scene.Trace.Ray(pos+Vector3.Up*2000,pos-Vector3.Up*4000).WithoutTags("trigger").Run();
+    if(!floor.Hit)return "No floor";
+    var go=GameObject.Clone(sent.Prefab,new CloneConfig {Transform=new Transform(floor.EndPosition+Vector3.Up*130,Rotation.Identity)});
+    go.NetworkSpawn();
+    charges.Add(go.GetComponents<Component>().First(x=>x.GetType().Name=="ArcadeCharge"));
+}
+await Task.Delay(150);
+foreach(var c in charges){c.GetComponent<Rigidbody>().MotionEnabled=false; c.GetComponent<Prop>().Health=1e10f;}
+var stamp=new List<double>(4096);
+var sw=System.Diagnostics.Stopwatch.StartNew();
+using var hook=scene.AddHook(GameObjectSystem.Stage.StartUpdate,0,()=>stamp.Add(sw.Elapsed.TotalMilliseconds),"AW bench","Frame samples");
+await Task.Delay(900);
+var wave=TypeLibrary.GetType("WarheadWave").TargetType.GetMethod("StartAt");
+var remote=charges[0].GetType().GetMethod("Remote");
+var mark=stamp.Count;
+foreach(var c in charges){
+    if(detonate)remote.Invoke(c,new object[]{null,0f});
+    else{wave.Invoke(null,new object[]{c,c.WorldPosition,true,1f});c.GameObject.Destroy();}
+}
+await Task.Delay(6600);
+var n=stamp.Count;
+var waves=scene.GetAllComponents<Component>().Where(c=>c.GetType().Name=="WarheadWave").ToArray();
+var particles=scene.GetAllComponents<ParticleEffect>().Where(p=>p.GameObject.Parent?.Name=="AW blast front").Sum(p=>p.ParticleCount);
+var list=new List<string>();
+var ticks=stamp.Take(n).Select((v,i)=>new {t=v-stamp[mark-1],dt=i==0?0:v-stamp[i-1]}).Skip(1).ToArray();
+foreach(int s in new[]{-1,0,1,2,3,4,5}){
+    var d=ticks.Where(x=>x.t>s*1000 && x.t<=(s+1)*1000).Select(x=>x.dt).OrderBy(x=>x).ToArray();
+    if(d.Length>0)list.Add($"{s}: avg={1000/d.Average():F1} fps, p99={d[(int)((d.Length-1)*.99)]:F2}ms, worst={d.Last():F2}ms, slow={d.Count(x=>x>1000.0/60)}/{d.Length}");
+}
+var first=string.Join(" ",ticks.Where(x=>x.t>0).Take(24).Select(x=>x.dt.ToString("F1")));
+foreach(var x in scene.GetAllComponents<Component>().Where(x=>x.GetType().Name is "WarheadWave" or "FalloutSystem").ToArray())x.GameObject.Destroy();
+foreach(var c in charges)if(c.IsValid())c.GameObject.Destroy();
+var all=ticks.Where(x=>x.t>0 && x.t<=6000).Select(x=>x.dt).OrderBy(x=>x).ToArray();
+return new{count,detonate,active=waves.Length,particles,list,first,frames=all.Length,slow=all.Count(x=>x>1000.0/60),fps=Math.Round(1000/all.Average(),1),worst=all.Last(),p99=all[(int)(.99*all.Length)]};

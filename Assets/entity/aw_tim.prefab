@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "abbe9708-4cd6-4031-a4a2-5c8ab3aa3764",
+    "__version": 2,
+    "Name": "Tiny Tim",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "1e96a592-fa4e-4a56-a429-13a0ea775ec1",
+        "__enabled": true,
+        "Model": "entity/airframes/tim.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "b821ace9-3d1d-4797-a340-fbd7f8cc15bd",
+        "__enabled": true,
+        "ArmDelay": 0.1,
+        "MaxDelay": 0,
+        "Timer": -1,
+        "Impact": 800,
+        "Life": 35,
+        "Rocket": true,
+        "Ignition": 0.6,
+        "ManualOnly": false,
+        "Mode": "flight",
+        "Radius": 1400,
+        "Power": 26524,
+        "Push": 1.425,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 135,
+        "Burn": 20,
+        "Shock": 0.4,
+        "WaveStep": 1000,
+        "WaveKick": 690
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "d5e54b62-356c-4900-a304-87e2c7d97f28",
+    "Path": "entity/aw_no50.prefab"
+  },
+  "Title": "AW · No.50",
+  "Description": "Срабатывает от сильного удара без нажатия E. Одиночный взрыв",
+  "Category": "Aftershock Warheads/Одиночный взрыв",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

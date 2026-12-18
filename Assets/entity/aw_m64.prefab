@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "d00ad996-ba65-4a67-a87b-789b610eca70",
+    "__version": 2,
+    "Name": "AN-M64",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "812c62d3-35d8-4cf5-acec-43ad83a36615",
+        "__enabled": true,
+        "Model": "entity/airframes/m64.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "f768e46b-7f9f-43e0-a65a-55d9fd2b5f58",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 500,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "blast",
+        "Radius": 1400,
+        "Power": 3000,
+        "Push": 1.607,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 1,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

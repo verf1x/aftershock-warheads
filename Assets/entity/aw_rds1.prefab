@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "1382e466-8a23-41ca-ab72-e79206bf19c1",
+    "__version": 2,
+    "Name": "RDS-1 First Lightning",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "c642f740-e614-4d97-a0a2-3ac6c3347443",
+        "__enabled": true,
+        "Model": "entity/airframes/rds1.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "77a4dc68-f735-4701-a554-a03aaeaecc8f",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 500,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "wave",
+        "Radius": 20000,
+        "Power": 5000000,
+        "Push": 3.391,
+        "Pulses": 1,
+        "Interval": 0.38,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 1,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

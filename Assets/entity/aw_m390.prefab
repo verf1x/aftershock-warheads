@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "2dadaf76-8060-4762-a709-aab5d23402f0",
+    "__version": 2,
+    "Name": "M390 Training Round",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "61831299-08e0-42da-ab9d-826987f753ea",
+        "__enabled": true,
+        "Model": "entity/airframes/m390.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "263b2368-7013-4945-ad34-2bbfecfc29d3",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 500,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "practice",
+        "Radius": 2500,
+        "Power": 0,
+        "Push": 0,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 0.5,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "83f888ed-acc8-49c4-b89c-6ef15cf6602b",
+    "Path": "entity/aw_grandslam.prefab"
+  },
+  "Title": "AW · Grand Slam",
+  "Description": "Срабатывает от сильного удара без нажатия E. Серия толчков",
+  "Category": "Aftershock Warheads/Серия толчков",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

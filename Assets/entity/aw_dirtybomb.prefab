@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "88325456-ff31-4b8d-a287-7e8f64f73481",
+    "__version": 2,
+    "Name": "Improvised Radiological Device",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "e38bfcda-7e9a-4b22-a17f-16a89252961a",
+        "__enabled": true,
+        "Model": "entity/airframes/dirtybomb.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "44632458-b3ba-4b6e-a541-bebec4360387",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 500,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "fallout",
+        "Radius": 7500,
+        "Power": 23000,
+        "Push": 2.451,
+        "Pulses": 1,
+        "Interval": 0.8,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 1,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

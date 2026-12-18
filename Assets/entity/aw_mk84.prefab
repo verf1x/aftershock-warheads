@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "add28996-6de2-4974-a458-41a6cf96eadc",
+    "__version": 2,
+    "Name": "Mk-84",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "91987a69-b101-4709-afc3-4d4c689e8680",
+        "__enabled": true,
+        "Model": "entity/airframes/mk84.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "e34ed994-4950-43ac-accb-7902386d7817",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 500,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "blast",
+        "Radius": 5000,
+        "Power": 18000,
+        "Push": 2.178,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 1,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

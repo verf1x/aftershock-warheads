@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "f8504343-d323-45a6-a84a-e48d52c10c0b",
+    "__version": 2,
+    "Name": "Oil Drum",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "b96058e7-c12a-4cde-a429-6213b454c7f6",
+        "__enabled": true,
+        "Model": "entity/airframes/barrel.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "11f28d06-4f92-4794-a4f7-24eb63e32b73",
+        "__enabled": true,
+        "ArmDelay": 0,
+        "MaxDelay": 0,
+        "Timer": 1,
+        "Impact": 0,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "blast",
+        "Radius": 100,
+        "Power": 150,
+        "Push": 0.999,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 0.3,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

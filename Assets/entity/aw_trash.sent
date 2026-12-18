@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "1063cac9-8afe-4880-a61f-5f99a211fdc2",
+    "Path": "entity/aw_trash.prefab"
+  },
+  "Title": "AW · Trash Bin",
+  "Description": "E — Взвести таймер · 3 с. Разброс без урона",
+  "Category": "Aftershock Warheads/Таймер",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

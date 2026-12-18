@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "e98f0bcb-80d8-4d13-aa6b-27ce7c24d11a",
+    "__version": 2,
+    "Name": "B-2000lb HC",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "331466ae-8622-4868-aed2-44e9cf219d0e",
+        "__enabled": true,
+        "Model": "entity/airframes/blockbuster.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "e7627456-bdd6-4e22-a6a4-abfc4229a09b",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 500,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "blast",
+        "Radius": 3250,
+        "Power": 20000,
+        "Push": 1.761,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 1,
+        "WaveStep": 1000,
+        "WaveKick": 690
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

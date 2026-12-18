@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "d4db64e2-76ff-42c1-b60b-9f6d850c3321",
+    "Path": "entity/aw_sm2.prefab"
+  },
+  "Title": "AW · RIM-156 SM-2",
+  "Description": "E — Запуск. Полёт по прямой",
+  "Category": "Aftershock Warheads/Ракеты",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

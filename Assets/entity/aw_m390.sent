@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "4d649470-aa04-4c3b-8c97-5134fbffba01",
+    "Path": "entity/aw_m390.prefab"
+  },
+  "Title": "AW · M390 Training Round",
+  "Description": "Срабатывает от сильного удара без нажатия E. Учебный эффект без урона",
+  "Category": "Aftershock Warheads/Учебный эффект без урона",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

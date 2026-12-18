@@ -1,0 +1,33 @@
+name: Bug report
+description: Something is missing or behaving unexpectedly.
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened?
+      description: Include the item name, what you tried and what you expected.
+      placeholder: I froze an HVAR, released both mouse buttons and pressed E. The rocket stayed frozen.
+    validations:
+      required: true
+  - type: input
+    id: map
+    attributes:
+      label: Game mode and map
+      placeholder: Sandbox on Flatgrass
+    validations:
+      required: true
+  - type: dropdown
+    id: session
+    attributes:
+      label: How were you playing?
+      options:
+        - Single player
+        - Hosting a multiplayer game
+        - Joined another server
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Screenshots or errors
+      description: Attach a clip or paste relevant console errors. Remove personal details first.

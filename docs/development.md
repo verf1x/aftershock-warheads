@@ -1,0 +1,25 @@
+## Development
+
+The game loads the single script in Assets/entity. Edit `Source/*.cs` and run `node build-addon.cjs` to rebuild it. The model and sound generators use Node and ffmpeg on the developer machine. Run `node models.cjs` for the meshes and shared material and `node sounds.cjs` for the launch and rumble tracks. The editor compiles the assets. The prefabs contain the flight and wave parameters, recorded in profiles.json. The preview and world models use the same VMDL files.
+
+The `check-*.txt` files contain individual sbox-cli run_csharp tests. Use a disposable Sandbox play session. The tests spawn objects and trigger explosions. The flight test launches all 11 rockets horizontally. Compare the signed forward speed in game units per second to flight-gmod.txt. Its columns are entity, game time since activation, forward speed, displacement and vertical speed. The GMod baseline used gm_flatgrass with the installed GWarheads archive mounted in isolation and the original rocket scripts. Timing varies by physics tick.
+
+Run `check-first-impact.txt` on Flatgrass to drop all 73 items. The test reduces blast damage and range to isolate the drops. Expect 53 first-contact detonations and 20 items that stay intact. The game checks the bomb's speed just before contact, so a rebound no longer masks the impact. Unlike the original advanced bombs, these can go off on the first hard hit without arming.
+
+Run `check-fps.txt` on Flatgrass to measure six Mk-82 effects and one and four Mark-3 effects. The test starts the waves directly to isolate them from the initial damage and debris. Compare runs with the same window focus, frame cap, map and camera. The particle counter includes nearly transparent particles.
+
+Run `check-nuclear-frames.txt` in a disposable Flatgrass session after spawn protection ends. The default test detonates four Mark-3s. Change count to 8 for a larger burst. The test gives only the bomb props extra health so a neighboring blast cannot erase a bomb before it fires. Check that the active wave count matches. The player can die and respawn during the test. The timer measures wall time between scene updates, including the first detonation. The row at -1 is the idle baseline. Each subsequent row counts frames over 16.67 ms in a one-second interval. Compare first and repeat runs separately.
+
+Run `check-fallout-range.txt` after spawn protection ends. It overlaps two zones, moves out of the damaging core and speeds up the rest of the test. Check that health stops dropping, grain disappears at 30 game seconds and the zone expires at 60. To test real deaths and respawns, run `check-fallout.txt` near the Flatgrass spawn and stay near ground zero.
+
+## Visual references
+
+Original game meshes, with proportions adjusted for Sandbox. Variants share family silhouettes. No photos, GMA files or third-party game models are included.
+
+- [Fat Man casing, National Museum of the Pacific War](https://www.pacificwarmuseum.org/visit/exhibits/artifacts/bomb-casing)
+- [HVAR, National Museum of the US Air Force](https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196091/5-inch-hvar/)
+- [Sparrow I, Cradle of Aviation Museum](https://www.williammaloney.com/Aviation/CradleOfAviationMuseum/Rockets/pages/02SperrySparrowIMissile.htm)
+- [Tsar Bomba exhibit](https://www.rtl.fr/actu/international/guerre-en-ukraine-qu-est-ce-que-la-tsar-bomba-7900129558)
+- [B61](https://en.wikipedia.org/wiki/B61_nuclear_bomb), [Mark 5](https://en.wikipedia.org/wiki/Mark_5_nuclear_bomb), [Mark 21](https://en.wikipedia.org/wiki/Mark_21_nuclear_bomb), [MOAB](https://en.wikipedia.org/wiki/GBU-43/B_MOAB), [Tiny Tim](https://en.wikipedia.org/wiki/Tiny_Tim_(rocket)), [Tallboy](https://en.wikipedia.org/wiki/Tallboy_(bomb)) and [Grand Slam](https://en.wikipedia.org/wiki/Grand_Slam_(bomb)) photo references.
+
+The shock wave affects physics props. Fixed map geometry stays in place. The custom camera effects and remote were tested on the host in single player.

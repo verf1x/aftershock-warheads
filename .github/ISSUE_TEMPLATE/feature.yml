@@ -1,0 +1,10 @@
+name: Feature request
+description: Suggest a change or a new item.
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do in Sandbox?
+      description: Describe how it would work in a game.
+    validations:
+      required: true

@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "a91a3479-fa34-4016-b937-8be7befea4ca",
+    "Path": "entity/aw_t12.prefab"
+  },
+  "Title": "AW · T-12 Cloudmaker",
+  "Description": "Срабатывает от сильного удара без нажатия E. Серия толчков",
+  "Category": "Aftershock Warheads/Серия толчков",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

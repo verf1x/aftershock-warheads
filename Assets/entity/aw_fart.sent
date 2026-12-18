@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "4332d3ad-734f-4f76-aa46-3380fd5d2a34",
+    "Path": "entity/aw_fart.prefab"
+  },
+  "Title": "AW · Sheesh",
+  "Description": "E — Взвести таймер · 3 с. Зона периодического урона",
+  "Category": "Aftershock Warheads/Таймер",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

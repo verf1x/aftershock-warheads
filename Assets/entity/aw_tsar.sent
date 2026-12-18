@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "77b80099-496a-414d-8c77-96ae390a3b23",
+    "Path": "entity/aw_tsar.prefab"
+  },
+  "Title": "AW · RDS-220 Tsar Bomba",
+  "Description": "Срабатывает от сильного удара без нажатия E. Расширяющаяся волна",
+  "Category": "Aftershock Warheads/Расширяющаяся волна",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

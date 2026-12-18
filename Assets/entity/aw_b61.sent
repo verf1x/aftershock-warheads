@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "e02c5bbe-edbc-48c1-8cc7-03826ead8b65",
+    "Path": "entity/aw_b61.prefab"
+  },
+  "Title": "AW · B61 Mod 12",
+  "Description": "Срабатывает от сильного удара без нажатия E. Расширяющаяся волна",
+  "Category": "Aftershock Warheads/Расширяющаяся волна",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

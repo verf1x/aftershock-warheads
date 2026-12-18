@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "b8585e60-4480-4a4e-a7f4-a147bc8d903f",
+    "Path": "entity/aw_jdam.prefab"
+  },
+  "Title": "AW · GBU-32 JDAM",
+  "Description": "Срабатывает от сильного удара без нажатия E. Полёт по прямой",
+  "Category": "Aftershock Warheads/Бомбы",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

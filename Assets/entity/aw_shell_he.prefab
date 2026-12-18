@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "1d973d54-be0c-476d-ab15-7329e9d8dcdc",
+    "__version": 2,
+    "Name": "155MM HESH Shell",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "90ce13b9-f3b8-49bd-a786-d8f4ed491381",
+        "__enabled": true,
+        "Model": "entity/airframes/shell_he.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "cadc48eb-83b9-490d-a50f-9c72d866b65e",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 500,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "blast",
+        "Radius": 200,
+        "Power": 1200,
+        "Push": 1.07,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 0.3,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

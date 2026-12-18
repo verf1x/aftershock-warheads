@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "75d1f8c0-849e-4d62-a4f7-e4487a7e4186",
+    "__version": 2,
+    "Name": "M61 Frag Grenade",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "6c09d896-ac8a-4167-a9f5-4c026a32277e",
+        "__enabled": true,
+        "Model": "entity/airframes/m61.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "2b636009-f2b0-4f7e-af47-14f37e6b693b",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": 4,
+        "Impact": 0,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "blast",
+        "Radius": 400,
+        "Power": 135,
+        "Push": 0.988,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 0.3,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

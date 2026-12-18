@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "fa14b008-2026-48aa-befb-ef360db3de07",
+    "Path": "entity/aw_shell_mustard.prefab"
+  },
+  "Title": "AW · 155MM Mustard Gas",
+  "Description": "Срабатывает от сильного удара без нажатия E. Зона периодического урона",
+  "Category": "Aftershock Warheads/Зона периодического урона",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

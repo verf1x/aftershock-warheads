@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "90892557-3731-43e0-aecb-897de31068e8",
+    "__version": 2,
+    "Name": "Mark-3 Fat Man (Salted)",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "7e88c839-58cb-42bb-ae2e-5d9dd3c8908b",
+        "__enabled": true,
+        "Model": "entity/airframes/fatman.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "5aec6597-eecf-42ec-a137-09a9a3742827",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 500,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "fallout",
+        "Radius": 14500,
+        "Power": 270000,
+        "Push": 3.031,
+        "Pulses": 1,
+        "Interval": 0.8,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 1,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

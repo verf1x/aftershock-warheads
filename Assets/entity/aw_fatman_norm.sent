@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "b221f841-7cf8-4b08-a7b8-de4a062a3a9e",
+    "Path": "entity/aw_fatman_norm.prefab"
+  },
+  "Title": "AW · Mark-3 Fat Man",
+  "Description": "Срабатывает от сильного удара без нажатия E. Расширяющаяся волна",
+  "Category": "Aftershock Warheads/Расширяющаяся волна",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

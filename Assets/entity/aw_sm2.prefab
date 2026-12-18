@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "b74b4280-61ca-4e14-a47a-9b70eb36d183",
+    "__version": 2,
+    "Name": "RIM-156 SM-2",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "3a85b56e-7f61-4453-aa6d-16b99687cca4",
+        "__enabled": true,
+        "Model": "entity/airframes/sm2.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "a9ad42de-7134-4ad6-a0e8-0f99dc1657f3",
+        "__enabled": true,
+        "ArmDelay": 0.1,
+        "MaxDelay": 0,
+        "Timer": -1,
+        "Impact": 800,
+        "Life": 35,
+        "Rocket": true,
+        "Ignition": 0.6,
+        "ManualOnly": false,
+        "Mode": "flight",
+        "Radius": 21500,
+        "Power": 265024,
+        "Push": 3.389,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 135,
+        "Burn": 20,
+        "Shock": 0.4,
+        "WaveStep": 1000,
+        "WaveKick": 690
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

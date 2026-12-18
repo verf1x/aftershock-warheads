@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "a6a55ceb-381d-4ec0-87cf-083557b13223",
+    "Path": "entity/aw_dirtybomb.prefab"
+  },
+  "Title": "AW · Improvised Radiological Device",
+  "Description": "Срабатывает от сильного удара без нажатия E. Повторные импульсы",
+  "Category": "Aftershock Warheads/Повторные импульсы",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

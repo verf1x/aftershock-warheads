@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "e77b8a00-2952-4ca9-a152-5c68a115336d",
+    "__version": 2,
+    "Name": "Type 4",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "4de26f15-4f13-4486-a3cd-9a929727fbdc",
+        "__enabled": true,
+        "Model": "entity/airframes/type4.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "28e5afdf-7770-4b88-a06e-a1a208cb4d9d",
+        "__enabled": true,
+        "ArmDelay": 0,
+        "MaxDelay": 0,
+        "Timer": -1,
+        "Impact": 800,
+        "Life": 35,
+        "Rocket": true,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "blast",
+        "Radius": 600,
+        "Power": 1652,
+        "Push": 1.204,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 185,
+        "Burn": 0.5,
+        "Shock": 0.4,
+        "WaveStep": 1000,
+        "WaveKick": 690
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

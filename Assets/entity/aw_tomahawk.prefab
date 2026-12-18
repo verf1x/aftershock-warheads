@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "abeacaa5-bdd7-4161-acf8-84fb155eb0a5",
+    "__version": 2,
+    "Name": "Tomahawk Cruise Missile",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "f5dcbf52-cbcb-4ed6-a286-bee558affebc",
+        "__enabled": true,
+        "Model": "entity/airframes/tomahawk.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "5f2f4d9d-08be-4529-ad86-d533d3ea83e0",
+        "__enabled": true,
+        "ArmDelay": 0.1,
+        "MaxDelay": 0,
+        "Timer": -1,
+        "Impact": 800,
+        "Life": 35,
+        "Rocket": true,
+        "Ignition": 0.6,
+        "ManualOnly": false,
+        "Mode": "flight",
+        "Radius": 2800,
+        "Power": 26524,
+        "Push": 1.691,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 135,
+        "Burn": 20,
+        "Shock": 0.4,
+        "WaveStep": 1000,
+        "WaveKick": 690
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

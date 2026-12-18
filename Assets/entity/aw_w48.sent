@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "89517fc4-021b-403c-9e1c-f70e6debe95c",
+    "Path": "entity/aw_w48.prefab"
+  },
+  "Title": "AW · W48",
+  "Description": "Срабатывает от сильного удара без нажатия E. Расширяющаяся волна",
+  "Category": "Aftershock Warheads/Расширяющаяся волна",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

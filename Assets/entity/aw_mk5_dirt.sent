@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "28b2b68c-8c7f-4c5f-9876-1af9de78ffdb",
+    "Path": "entity/aw_mk5_dirt.prefab"
+  },
+  "Title": "AW · Mark-5 (Salted)",
+  "Description": "Срабатывает от сильного удара без нажатия E. Повторные импульсы",
+  "Category": "Aftershock Warheads/Повторные импульсы",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "8025d710-ea6d-40cd-96f1-de1aa6f2a370",
+    "Path": "entity/aw_tomahawk.prefab"
+  },
+  "Title": "AW · Tomahawk Cruise Missile",
+  "Description": "E — Запуск. Полёт по прямой",
+  "Category": "Aftershock Warheads/Ракеты",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

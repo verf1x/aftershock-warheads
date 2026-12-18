@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "b95c0289-c367-407f-af51-f18ade384851",
+    "Path": "entity/aw_falcon.prefab"
+  },
+  "Title": "AW · AIM-26 Falcon",
+  "Description": "E — Запуск. Расширяющаяся волна",
+  "Category": "Aftershock Warheads/Ракеты",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

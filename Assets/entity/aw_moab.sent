@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "40e37bcd-9880-4cae-98c8-a92f46b4f9dc",
+    "Path": "entity/aw_moab.prefab"
+  },
+  "Title": "AW · GBU-43/B MOAB",
+  "Description": "Срабатывает от сильного удара без нажатия E. Двойной импульс",
+  "Category": "Aftershock Warheads/Двойной импульс",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

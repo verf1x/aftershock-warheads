@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "1cb8fdd7-46b6-4728-a57f-62956a76c136",
+    "Path": "entity/aw_gp1000lb.prefab"
+  },
+  "Title": "AW · GBU-12 Paveway II",
+  "Description": "Срабатывает от сильного удара без нажатия E. Полёт по прямой",
+  "Category": "Aftershock Warheads/Бомбы",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

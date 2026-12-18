@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "04556a56-de9b-42fc-b857-92521454f1ec",
+    "Path": "entity/aw_barrel.prefab"
+  },
+  "Title": "AW · Oil Drum",
+  "Description": "E — Взвести таймер · 1 с. Одиночный взрыв",
+  "Category": "Aftershock Warheads/Таймер",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

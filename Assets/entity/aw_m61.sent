@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "6def4cb1-03da-424c-8a79-8ae8644c5056",
+    "Path": "entity/aw_m61.prefab"
+  },
+  "Title": "AW · M61 Frag Grenade",
+  "Description": "E — Взвести таймер · 4 с. Одиночный взрыв",
+  "Category": "Aftershock Warheads/Таймер",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

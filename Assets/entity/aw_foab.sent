@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "3bbb3d17-e176-4f46-80cc-07309ccf3af4",
+    "Path": "entity/aw_foab.prefab"
+  },
+  "Title": "AW · PBK-АВБПМ/FOAB",
+  "Description": "Срабатывает от сильного удара без нажатия E. Двойной импульс",
+  "Category": "Aftershock Warheads/Двойной импульс",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "d70538d6-0e12-484c-a9b4-f7fdaf5e9c20",
+    "Path": "entity/aw_rds1.prefab"
+  },
+  "Title": "AW · RDS-1 First Lightning",
+  "Description": "Срабатывает от сильного удара без нажатия E. Расширяющаяся волна",
+  "Category": "Aftershock Warheads/Расширяющаяся волна",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

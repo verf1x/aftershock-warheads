@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "7931398c-5267-4e5e-ad0a-b27b62b5d4e0",
+    "Path": "entity/aw_mark77.prefab"
+  },
+  "Title": "AW · Mk-77",
+  "Description": "Срабатывает от сильного удара без нажатия E. Серия вспышек",
+  "Category": "Aftershock Warheads/Серия вспышек",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "3c7a8049-828b-4a63-a9e5-1a891631edcc",
+    "__version": 2,
+    "Name": "AIM-26 Falcon",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "5662f4e6-35ea-4642-aa35-d87fa35e2bdd",
+        "__enabled": true,
+        "Model": "entity/airframes/falcon.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "684d56cd-059d-49a6-a391-32f478306888",
+        "__enabled": true,
+        "ArmDelay": 0.1,
+        "MaxDelay": 0,
+        "Timer": -1,
+        "Impact": 800,
+        "Life": 35,
+        "Rocket": true,
+        "Ignition": 0.6,
+        "ManualOnly": false,
+        "Mode": "wave",
+        "Radius": 14500,
+        "Power": 265024,
+        "Push": 2.94,
+        "Pulses": 1,
+        "Interval": 0.38,
+        "Speed": 135,
+        "Burn": 20,
+        "Shock": 0.4,
+        "WaveStep": 1000,
+        "WaveKick": 690
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

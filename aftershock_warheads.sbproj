@@ -1,0 +1,22 @@
+{
+  "Title": "Aftershock Warheads",
+  "Type": "addon",
+  "Org": "verfix",
+  "OrgTitle": "verfix",
+  "Ident": "aftershock_warheads",
+  "Schema": 1,
+  "IncludeSourceFiles": false,
+  "Resources": "/entity/*\n/awfx/*\n!/scenes/*\n!/entity/airframes/*.obj\n!/entity/airframes/enamel.png\n!/awfx/*.wav",
+  "PublishUsedAssetsOnly": true,
+  "PackageReferences": [],
+  "EditorReferences": null,
+  "Mounts": [],
+  "IsStandaloneOnly": false,
+  "AI": {
+    "EnableMcpCommunication": true
+  },
+  "Metadata": {
+    "WorkshopId": 3857899629,
+    "ParentPackage": "facepunch.sandbox"
+  }
+}

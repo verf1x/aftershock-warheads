@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "1a719709-49d8-4476-bc34-b5a1616166f3",
+    "Path": "entity/aw_balls.prefab"
+  },
+  "Title": "AW · Deez",
+  "Description": "E — Взвести таймер · 3 с. Разброс без урона",
+  "Category": "Aftershock Warheads/Таймер",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

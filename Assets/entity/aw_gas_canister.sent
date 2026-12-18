@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "1a69de6c-e6cf-455c-8a72-1d02729830fc",
+    "Path": "entity/aw_gas_canister.prefab"
+  },
+  "Title": "AW · Gas Canister",
+  "Description": "E — Взвести таймер · 1 с. Одиночный взрыв",
+  "Category": "Aftershock Warheads/Таймер",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

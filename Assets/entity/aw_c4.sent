@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "9f18730b-c996-4cb5-8ba1-9d8ff807a693",
+    "Path": "entity/aw_c4.prefab"
+  },
+  "Title": "AW · IED",
+  "Description": "E — Взвести таймер · 3 с. Одиночный взрыв",
+  "Category": "Aftershock Warheads/Таймер",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

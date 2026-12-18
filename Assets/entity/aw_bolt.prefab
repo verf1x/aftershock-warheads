@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "18b115f8-a032-4275-a071-dcbd5b69994d",
+    "__version": 2,
+    "Name": "BOLT-117",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "92c62311-c187-4e61-a9f9-c79d495b4724",
+        "__enabled": true,
+        "Model": "entity/airframes/bolt.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "ff03bc31-a530-4f4d-a1df-af0e25c46fbd",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 500,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "flight",
+        "Radius": 2850,
+        "Power": 6000,
+        "Push": 1.881,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 1,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

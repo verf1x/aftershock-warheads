@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "87699b37-36e5-4e60-82ba-1a3454791955",
+    "Path": "entity/aw_bolt.prefab"
+  },
+  "Title": "AW · BOLT-117",
+  "Description": "Срабатывает от сильного удара без нажатия E. Полёт по прямой",
+  "Category": "Aftershock Warheads/Бомбы",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

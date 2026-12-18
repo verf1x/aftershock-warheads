@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "97e945e9-b75e-454e-b4f3-8212e6a917e7",
+    "Path": "entity/aw_tannerite.prefab"
+  },
+  "Title": "AW · Tannerite",
+  "Description": "Только от урона. Одиночный взрыв",
+  "Category": "Aftershock Warheads/От урона",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "14af6b06-28b9-41c3-afb3-b4065d440bef",
+    "__version": 2,
+    "Name": "PBK-АВБПМ/FOAB",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "0a38223c-2612-4907-a8d8-10db19d2d88b",
+        "__enabled": true,
+        "Model": "entity/airframes/foab.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "c894b5c8-19f3-471f-ac18-f1161c10ee73",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 500,
+        "Life": 25,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "pressure",
+        "Radius": 13550,
+        "Power": 145000,
+        "Push": 2.962,
+        "Pulses": 1,
+        "Interval": 0.5,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 1,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

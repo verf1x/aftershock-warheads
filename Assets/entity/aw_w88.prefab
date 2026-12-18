@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "6fd11780-9c62-4429-a135-c9fbea543a5f",
+    "__version": 2,
+    "Name": "W88",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "a9d0a147-63f1-4023-a146-d17eb78bff94",
+        "__enabled": true,
+        "Model": "entity/airframes/w88.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "35a2f8d4-28f6-433a-a063-d397f5f2350d",
+        "__enabled": true,
+        "ArmDelay": 1,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 1000,
+        "Life": 20,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "wave",
+        "Radius": 70000,
+        "Power": 23500000,
+        "Push": 5,
+        "Pulses": 1,
+        "Interval": 0.38,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 2,
+        "WaveStep": 1000,
+        "WaveKick": 690
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

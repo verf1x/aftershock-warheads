@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "8e1f553b-b493-452a-aeb4-9682b097b3c4",
+    "__version": 2,
+    "Name": "AGM-84 Harpoon/SLAM",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "c10b6af6-526a-4e02-a075-6a325c4229c3",
+        "__enabled": true,
+        "Model": "entity/airframes/harpoon.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "8a7fb8c0-4f37-4463-a4d2-890e2a2816e2",
+        "__enabled": true,
+        "ArmDelay": 0.1,
+        "MaxDelay": 0,
+        "Timer": -1,
+        "Impact": 800,
+        "Life": 35,
+        "Rocket": true,
+        "Ignition": 0.6,
+        "ManualOnly": false,
+        "Mode": "flight",
+        "Radius": 2800,
+        "Power": 26524,
+        "Push": 1.691,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 135,
+        "Burn": 20,
+        "Shock": 0.4,
+        "WaveStep": 1000,
+        "WaveKick": 690
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

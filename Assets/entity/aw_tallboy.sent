@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "a7689c89-d53c-4423-b788-e57dfe083389",
+    "Path": "entity/aw_tallboy.prefab"
+  },
+  "Title": "AW · Tallboy",
+  "Description": "Срабатывает от сильного удара без нажатия E. Серия толчков",
+  "Category": "Aftershock Warheads/Серия толчков",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

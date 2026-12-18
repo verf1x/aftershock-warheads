@@ -1,0 +1,17 @@
+Adds 73 bombs, rockets and other explosives to Sandbox. Subscribe, enable Aftershock Warheads and start a game on your favorite map. Open [b]Q → Entities → Aftershock Warheads[/b]. All models and sounds are included. You don’t need Garry’s Mod or any other Workshop items.
+
+[url=https://github.com/verf1x/aftershock-warheads]Source code[/url] · [url=https://github.com/verf1x/aftershock-warheads/issues/new/choose]Report a bug[/url]
+
+[h2]Controls[/h2]
+[b]Impact bombs[/b] — Drop or throw the bomb. The first hard hit sets it off, even if you haven’t pressed E. A short fall may not be enough.
+[b]Rockets[/b] — Aim with the physics gun and right-click to freeze the rocket. Release both mouse buttons, point at the rocket and press E.
+[b]Remote detonator[/b] — Select Q → Tools → AW Detonator. Right-click a charge to link it. Left-click to trigger the group or press R to clear it. To set a delay before linking a charge, crouch and right-click once per second of delay. The tool display shows the current setting. The remote works for the host.
+
+The shock wave can tear welds apart and send frozen props flying. The map itself stays intact. Expect bright flashes and camera shake, especially near nuclear blasts.
+
+Nuclear fallout lasts a minute. Staying near the center can kill you, even after you respawn. Move away until the Geiger counter slows down. Screen grain fades out over the first 30 seconds.
+
+[h2]Credits[/h2]
+An unofficial remake of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2533054539]GWarheads - Realistic Bombs[/url] by [url=https://steamcommunity.com/profiles/76561198292128985]Dub[/url]. See the original Workshop page for the full list of contributors.
+[url=https://kenney.nl/assets/smoke-particles]Smoke Particles[/url] by Kenney (CC0)
+[url=https://freesound.org/people/cookies%2Bpolicy/sounds/555921/]Geiger counter recording[/url] by cookies+policy (CC0)

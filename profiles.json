@@ -1,0 +1,659 @@
+{
+  "agm62": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 19000,
+    "radius": 2250
+  },
+  "agm62nuke": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 2,
+    "force": 690,
+    "step": 100,
+    "damage": 375000,
+    "radius": 20500
+  },
+  "aim": {
+    "impulse": 185,
+    "burn": 2,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 1652,
+    "radius": 600
+  },
+  "balls": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 150000,
+    "radius": 900
+  },
+  "b61": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 2,
+    "force": 690,
+    "step": 100,
+    "damage": 275000,
+    "radius": 16500
+  },
+  "barrel": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 150,
+    "radius": 100
+  },
+  "blockbuster": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 690,
+    "step": 100,
+    "damage": 20000,
+    "radius": 3250
+  },
+  "blu82": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 30000,
+    "radius": 7000
+  },
+  "bolt": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 6000,
+    "radius": 2850
+  },
+  "c4": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 150,
+    "radius": 900
+  },
+  "castle": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 13,
+    "force": 690,
+    "step": 100,
+    "damage": 26500000,
+    "radius": 95000
+  },
+  "cbu": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 200,
+    "radius": 100
+  },
+  "dirtybomb": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 23000,
+    "radius": 7500
+  },
+  "fab100": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 1360,
+    "radius": 40
+  },
+  "fab50": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.1,
+    "force": 155,
+    "step": 100,
+    "damage": 120,
+    "radius": 100
+  },
+  "fab250": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 3000,
+    "radius": 1400
+  },
+  "fab500": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 6000,
+    "radius": 2850
+  },
+  "fab5000": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 2,
+    "force": 155,
+    "step": 100,
+    "damage": 16000,
+    "radius": 8850
+  },
+  "fae": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 16000,
+    "radius": 2500
+  },
+  "falcon": {
+    "impulse": 135,
+    "burn": 20,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 265024,
+    "radius": 14500
+  },
+  "fart": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 150000,
+    "radius": 900
+  },
+  "fatman": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 270000,
+    "radius": 14500
+  },
+  "fatman_norm": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 2,
+    "force": 690,
+    "step": 100,
+    "damage": 23500000,
+    "radius": 65000
+  },
+  "foab": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 145000,
+    "radius": 13550
+  },
+  "gadget": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 2,
+    "force": 690,
+    "step": 100,
+    "damage": 23500000,
+    "radius": 45000
+  },
+  "gas_canister": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 100,
+    "radius": 600
+  },
+  "gbu28": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 13000,
+    "radius": 2050
+  },
+  "gp100": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.5,
+    "force": 155,
+    "step": 100,
+    "damage": 2420,
+    "radius": 1500
+  },
+  "gp1000lb": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 23000,
+    "radius": 5000
+  },
+  "grandslam": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 130000,
+    "radius": 8800
+  },
+  "harpoon": {
+    "impulse": 135,
+    "burn": 20,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 26524,
+    "radius": 2800
+  },
+  "hvar": {
+    "impulse": 85,
+    "burn": 20,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 2652,
+    "radius": 1200
+  },
+  "jdam": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 16000,
+    "radius": 3200
+  },
+  "littleboy": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 2,
+    "force": 690,
+    "step": 100,
+    "damage": 23500000,
+    "radius": 45000
+  },
+  "littleboy_fizzle": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 265000,
+    "radius": 13900
+  },
+  "m118": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 12500,
+    "radius": 2500
+  },
+  "m388": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.5,
+    "force": 155,
+    "step": 100,
+    "damage": 150000,
+    "radius": 11500
+  },
+  "m390": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.5,
+    "force": 155,
+    "step": 100,
+    "damage": 15000,
+    "radius": 2500
+  },
+  "m61": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 135,
+    "radius": 400
+  },
+  "m64": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 3000,
+    "radius": 1400
+  },
+  "m65": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 6000,
+    "radius": 2550
+  },
+  "mark77": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 16000,
+    "radius": 2500
+  },
+  "mk5": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 2,
+    "force": 690,
+    "step": 100,
+    "damage": 23500000,
+    "radius": 65000
+  },
+  "mk5_dirt": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 270000,
+    "radius": 20500
+  },
+  "mk82": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 13000,
+    "radius": 2050
+  },
+  "mk83": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 17000,
+    "radius": 3200
+  },
+  "mk84": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 18000,
+    "radius": 5000
+  },
+  "moab": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.5,
+    "force": 155,
+    "step": 100,
+    "damage": 135000,
+    "radius": 10650
+  },
+  "mop": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 360000,
+    "radius": 8000
+  },
+  "no25": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 3000,
+    "radius": 1400
+  },
+  "no50": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 6000,
+    "radius": 2850
+  },
+  "no80": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 18000,
+    "radius": 5000
+  },
+  "r17": {
+    "impulse": 25,
+    "burn": 25,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 45000,
+    "radius": 4800
+  },
+  "rds1": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 5000000,
+    "radius": 20000
+  },
+  "sc1800": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 690,
+    "step": 150,
+    "damage": 17500,
+    "radius": 3000
+  },
+  "shell_he": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 1200,
+    "radius": 200
+  },
+  "shell_in": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 1300,
+    "radius": 200
+  },
+  "shell_mustard": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 300,
+    "radius": 200
+  },
+  "sm2": {
+    "impulse": 135,
+    "burn": 20,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 265024,
+    "radius": 21500
+  },
+  "sparrow": {
+    "impulse": 155,
+    "burn": 20,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 22000,
+    "radius": 2800
+  },
+  "t12": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 260000,
+    "radius": 6800
+  },
+  "taepodong": {
+    "impulse": 25,
+    "burn": 25,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 145000,
+    "radius": 8800
+  },
+  "tallboy": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 125000,
+    "radius": 5800
+  },
+  "thin_man": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 270000,
+    "radius": 12500
+  },
+  "tannerite": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 150,
+    "radius": 900
+  },
+  "tnt": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 150,
+    "radius": 300
+  },
+  "tim": {
+    "impulse": 135,
+    "burn": 20,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 26524,
+    "radius": 1400
+  },
+  "trash": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 150000,
+    "radius": 900
+  },
+  "tomahawk": {
+    "impulse": 135,
+    "burn": 20,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 26524,
+    "radius": 2800
+  },
+  "tsar": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 13,
+    "force": 690,
+    "step": 100,
+    "damage": 26500000,
+    "radius": 115000
+  },
+  "type4": {
+    "impulse": 185,
+    "burn": 0.5,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 1652,
+    "radius": 600
+  },
+  "w88": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 2,
+    "force": 690,
+    "step": 100,
+    "damage": 23500000,
+    "radius": 70000
+  },
+  "w48": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 268000,
+    "radius": 13700
+  }
+}

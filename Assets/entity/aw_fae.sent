@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "89c13142-382f-4d79-b54a-818ed21a587a",
+    "Path": "entity/aw_fae.prefab"
+  },
+  "Title": "AW · BLU-1",
+  "Description": "Срабатывает от сильного удара без нажатия E. Серия вспышек",
+  "Category": "Aftershock Warheads/Серия вспышек",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

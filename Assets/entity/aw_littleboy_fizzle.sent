@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "3961e954-5c90-403d-8b14-ff22e5af6c9b",
+    "Path": "entity/aw_littleboy_fizzle.prefab"
+  },
+  "Title": "AW · Mark-1 Little Boy (Salted)",
+  "Description": "Срабатывает от сильного удара без нажатия E. Повторные импульсы",
+  "Category": "Aftershock Warheads/Повторные импульсы",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

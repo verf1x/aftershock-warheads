@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "b08a0637-0039-4ea8-a6e2-0eb00dd09a37",
+    "__version": 2,
+    "Name": "AIM-7 Sparrow",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "9dd828d6-3a89-4370-a16c-6f690733df4e",
+        "__enabled": true,
+        "Model": "entity/airframes/sparrow.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "ccdba9dc-7787-4b19-af07-e5752ec57b63",
+        "__enabled": true,
+        "ArmDelay": 0.1,
+        "MaxDelay": 0,
+        "Timer": -1,
+        "Impact": 800,
+        "Life": 35,
+        "Rocket": true,
+        "Ignition": 0.6,
+        "ManualOnly": false,
+        "Mode": "flight",
+        "Radius": 2800,
+        "Power": 22000,
+        "Push": 1.691,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 155,
+        "Burn": 20,
+        "Shock": 0.4,
+        "WaveStep": 1000,
+        "WaveKick": 690
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

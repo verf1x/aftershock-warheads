@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "5a494218-82dc-47bf-91ee-2bb97fc9574e",
+    "Path": "entity/aw_cbu.prefab"
+  },
+  "Title": "AW · CBU-52",
+  "Description": "Срабатывает от сильного удара без нажатия E. Каскад по спирали",
+  "Category": "Aftershock Warheads/Каскад по спирали",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

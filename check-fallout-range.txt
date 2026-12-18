@@ -1,0 +1,29 @@
+var scene=Game.ActiveScene;
+var p=Player.FindLocalPlayer();
+if(!p.IsValid() || p.IsSpawnProtected || p.Health<70 || scene.Name!="Flatgrass")return "Use a fresh Flatgrass player after protection ends";
+var old=scene.GetAllComponents<Component>().FirstOrDefault(c=>c.GetType().Name=="FalloutSystem");
+if(old.IsValid())return "Run after earlier fallout clears";
+var t=TypeLibrary.GetType("FalloutSystem").TargetType;
+var f=(Component)t.GetMethod("Get").Invoke(null,new object[]{scene});
+var pos=p.WorldPosition;
+var logs=new List<string>();
+float previousScale=scene.TimeScale;
+try {
+    for(int i=0;i<2;i++)t.GetMethod("Add").Invoke(f,new object[]{pos,65000f,true});
+    float first=Time.Now;
+
+    foreach(int target in new[]{2,5,9,29,31,61}){
+        while(Time.Now-first<target+.1f)await Task.Delay(20);
+        var grain=scene.Camera.GetComponent<FilmGrain>();
+        logs.Add($"{Time.Now-first:0.0}s HP={p.Health:0.00} moved={p.WorldPosition.Distance(pos):0} grain={grain?.Intensity:0.000} active={f.IsValid()} clicks={(f.IsValid()?t.GetProperty("Clicks").GetValue(f):null)}");
+        if(target==2)
+        {
+            var outPos=pos+new Vector3(3800,0,0);
+            var floor=scene.Trace.Ray(outPos+Vector3.Up*1000,outPos-Vector3.Up*2000).WithoutTags("trigger").Run();
+            if(!floor.Hit) return "No floor at test destination";
+            p.WorldPosition=floor.EndPosition+Vector3.Up*2;
+        }
+        if(target==5)scene.TimeScale=4f;
+    }
+}finally{scene.TimeScale=previousScale;if(p.IsValid())p.WorldPosition=pos;if(f.IsValid())f.GameObject.Destroy();}
+return logs;

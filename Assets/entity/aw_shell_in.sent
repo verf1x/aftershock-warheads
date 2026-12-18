@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "2947873e-2707-4850-b70e-c9171f8461b0",
+    "Path": "entity/aw_shell_in.prefab"
+  },
+  "Title": "AW · 155MM Incendiary Shell",
+  "Description": "Срабатывает от сильного удара без нажатия E. Серия вспышек",
+  "Category": "Aftershock Warheads/Серия вспышек",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

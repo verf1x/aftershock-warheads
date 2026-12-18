@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "d7dbdee8-d9b9-4589-80d9-1b2d20b32f59",
+    "Path": "entity/aw_sparrow.prefab"
+  },
+  "Title": "AW · AIM-7 Sparrow",
+  "Description": "E — Запуск. Полёт по прямой",
+  "Category": "Aftershock Warheads/Ракеты",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "dcb21f5e-ddee-4f9b-bd64-78a48734e289",
+    "Path": "entity/aw_aim.prefab"
+  },
+  "Title": "AW · AIM-9 Sidewinder",
+  "Description": "E — Запуск. Полёт по прямой",
+  "Category": "Aftershock Warheads/Ракеты",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

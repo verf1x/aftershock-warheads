@@ -1,0 +1,41 @@
+var scene=Game.ActiveScene;
+var player=Player.FindLocalPlayer();
+if(!player.IsValid()||scene.Name!="Flatgrass")return "Start a disposable game on Flatgrass";
+var result=new List<string>();
+var profile=TypeLibrary.GetType("WarheadWave").TargetType.GetMethod("StartAt");
+var timer=System.Diagnostics.Stopwatch.StartNew();
+async Task Sample(string label,int ms){
+    var start=Application.FrameCount;
+    double t=timer.Elapsed.TotalMilliseconds;
+    var gc=GC.GetTotalAllocatedBytes(false);
+    await Task.Delay(ms);
+    double elapsed=timer.Elapsed.TotalMilliseconds-t;
+    var frames=(int)(Application.FrameCount-start);
+    var bytes=(GC.GetTotalAllocatedBytes(false)-gc)/Math.Max(frames,1);
+    var effects=scene.GetAllComponents<ParticleEffect>().Where(p=>p.GameObject.Parent?.Name=="AW blast front").ToArray();
+    var particles=effects.SelectMany(p=>p.Particles).ToArray();
+    result.Add($"{label} {frames*1000/elapsed:0.0} fps, {elapsed/Math.Max(1,frames):0.00} ms, {bytes/1024} KiB/frame, {particles.Length} particles ({particles.Count(p=>p.Alpha>.00001f)} visible)");
+}
+await Sample("idle",900);
+foreach(var (key,count) in new[]{("mk82",6),("fatman_norm",1),("fatman_norm",4)}){
+    var sent=ResourceLibrary.Get<ScriptedEntity>("entity/aw_"+key+".sent");
+    var go=GameObject.Clone(sent.Prefab,new CloneConfig {Transform=new Transform(new Vector3(8500,100,140),Rotation.Identity)});
+    go.NetworkSpawn();
+    await Task.Delay(130);
+    var c=go.GetComponents<Component>().First(x=>x.GetType().Name=="ArcadeCharge");
+    var f=player.EyeTransform.ForwardRay.Forward.WithZ(0).Normal;
+    var start=player.WorldPosition.WithZ(0)+f*(key=="mk82"?1800:14000);
+    var tag=key+" x"+count;
+    for(int i=0;i<count;i++){
+        var pos=start+Vector3.Cross(f,Vector3.Up)*((i-(count-1)*.5f)*(key=="mk82"?300:3000));
+        var trace=scene.Trace.Ray(pos+Vector3.Up*2000,pos-Vector3.Up*4000).WithoutTags("trigger").Run();
+        profile.Invoke(null,new object[]{c,trace.EndPosition+Vector3.Up*30,true,1f});
+    }
+    go.Destroy();
+    await Sample(tag+" early",1900);
+    await Sample(tag+" mid",2600);
+    if(key!="mk82")await Sample(tag+" late",3300);
+    foreach(var x in scene.GetAllComponents<Component>().Where(x=>x.GetType().Name is "WarheadWave" or "FalloutSystem").ToArray())x.GameObject.Destroy();
+    await Task.Delay(150);
+}
+return result;

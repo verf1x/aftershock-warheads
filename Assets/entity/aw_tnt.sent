@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "debc905b-2a88-4807-b144-eb1f5104453d",
+    "Path": "entity/aw_tnt.prefab"
+  },
+  "Title": "AW · TNT",
+  "Description": "E — Взвести таймер · 3 с. Одиночный взрыв",
+  "Category": "Aftershock Warheads/Таймер",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

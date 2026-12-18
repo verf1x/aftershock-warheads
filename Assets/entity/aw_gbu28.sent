@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "572d891e-149d-45c9-a9e5-751fdbeab3f9",
+    "Path": "entity/aw_gbu28.prefab"
+  },
+  "Title": "AW · GBU-28",
+  "Description": "Срабатывает от сильного удара без нажатия E. Серия толчков",
+  "Category": "Aftershock Warheads/Серия толчков",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}
