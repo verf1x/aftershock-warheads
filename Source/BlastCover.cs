@@ -1,6 +1,6 @@
-internal static class BlastCover
+internal static class AWBlastCover
 {
-    public class Exposure { public Player Player; public float Health; public float Armour; public float Loss; public float Weight; public Exposure(Player Player, float Health, float Armour, float Loss, float Weight){this.Player=Player;this.Health=Health;this.Armour=Armour;this.Loss=Loss;this.Weight=Weight;}}
+    public sealed class AWBlastExposure { public Player Player; public float Health; public float Armour; public float Loss; public float Weight; public AWBlastExposure(Player Player, float Health, float Armour, float Loss, float Weight){this.Player=Player;this.Health=Health;this.Armour=Armour;this.Loss=Loss;this.Weight=Weight;}}
 
     static int Layers(Scene scene, Vector3 start, Vector3 finish, GameObject source, GameObject target)
     {
@@ -23,9 +23,9 @@ internal static class BlastCover
         0 => 1f, 1 => .38f, 2 => .14f, 3 => .05f, _ => .018f
     };
 
-    internal static List<Exposure> Measure(ArcadeCharge source, Vector3 origin, float radius, float damage)
+    internal static List<AWBlastExposure> Measure(ArcadeCharge source, Vector3 origin, float radius, float damage)
     {
-        var result = new List<Exposure>();
+        var result = new List<AWBlastExposure>();
         if(!Networking.IsHost || damage<=0 || radius<=0) return result;
         float baseLoss=damage<=150?damage:150+100*MathF.Log10(damage/150f);
         foreach(var p in source.Scene.GetAllComponents<Player>())
@@ -50,7 +50,7 @@ internal static class BlastCover
         return result;
     }
 
-    internal static void Apply(List<Exposure> targets, Vector3 origin, GameObject attacker, GameObject explosion)
+    internal static void Apply(List<AWBlastExposure> targets, Vector3 origin, GameObject attacker, GameObject explosion)
     {
         if(!explosion.IsValid()) return;
         foreach(var exposure in targets)

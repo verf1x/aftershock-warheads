@@ -37,7 +37,7 @@ public sealed class ArcadeCharge : Component, Component.IPressable
     bool unweld = true;
     float drag;
     Rigidbody body;
-    RocketHints hints;
+    AWRocketHints hints;
 
     protected override void OnStart()
     {
@@ -45,7 +45,7 @@ public sealed class ArcadeCharge : Component, Component.IPressable
         var key = GameObject.PrefabInstanceSource ?? GameObject.Name;
         if ( key.StartsWith("entity/") ) key = key.Substring(7);
         if ( key.EndsWith(".prefab") ) key = key.Substring(0,key.Length-7);
-        if ( BlastProfile.All.TryGetValue(key, out var profile) )
+        if ( AWBlastProfile.All.TryGetValue(key, out var profile) )
         {
             Radius = profile.Radius;
             Power = profile.Damage;
@@ -53,11 +53,11 @@ public sealed class ArcadeCharge : Component, Component.IPressable
             unweld = profile.Unweld;
         }
         Pulses = Mode == "cluster" ? 16 : Mode == "sparks" ? 4 : 1;
-        if (Mode == "wave" || Mode == "fallout" || Radius >= 14000) WarheadWave.Prepare();
+        if (Mode == "wave" || Mode == "fallout" || Radius >= 14000) AWBlastWave.Prepare();
         if (Rocket)
         {
-            hints = Scene.GetAllComponents<RocketHints>().FirstOrDefault()
-                ?? new GameObject(true,"AW input").AddComponent<RocketHints>();
+            hints = Scene.GetAllComponents<AWRocketHints>().FirstOrDefault()
+                ?? new GameObject(true,"AW input").AddComponent<AWRocketHints>();
             hints.Rockets++;
         }
         var prop = GetComponent<Prop>();
@@ -112,7 +112,7 @@ public sealed class ArcadeCharge : Component, Component.IPressable
         if(Rpc.Caller!=null && Rpc.Caller!=user.Network.Owner && !Rpc.Caller.IsHost)return;
         var eye=user.GetComponent<Player>()?.EyeTransform.Position ?? user.WorldPosition;
         var closest=GetComponent<Collider>()?.FindClosestPoint(eye) ?? WorldPosition;
-        if ( eye.Distance(closest) > (Rocket ? RocketHints.RocketReach + 12f : 300f) ) return;
+        if ( eye.Distance(closest) > (Rocket ? AWRocketHints.RocketReach + 12f : 300f) ) return;
         if ( Rocket )
         {
             if ( launched ) return;
@@ -230,7 +230,7 @@ public sealed class ArcadeCharge : Component, Component.IPressable
         {
             ignited = true;
             BeginArm(owner);
-            MotorTrail.Follow(this);
+            AWMotorTrail.Follow(this);
         }
         float dt = Time.Delta;
         var axis = WorldRotation.Forward;
@@ -267,7 +267,7 @@ public sealed class ArcadeCharge : Component, Component.IPressable
         bool bomblet = Mode == "cluster" && index > 0;
         float radius = bomblet ? 300f : Radius;
         float damage = bomblet ? 100f : Power;
-        var players = BlastCover.Measure(this,pos,radius,damage);
+        var players = AWBlastCover.Measure(this,pos,radius,damage);
         var blast = Explosion.Spawn( new ExplosionEvent
         {
             Source = GameObject, Attacker = owner, Position = pos, Rotation = Rotation.Identity,
@@ -275,7 +275,7 @@ public sealed class ArcadeCharge : Component, Component.IPressable
             ForceScale = MathF.Min( Push, 1.8f )
         } );
         if ( !blast.IsValid() ) return;
-        BlastCover.Apply(players,pos,owner,blast);
-        if ( index == 0 ) WarheadWave.StartAt(this,center,unweld,players.Count==0 ? 1f : players[0].Weight);
+        AWBlastCover.Apply(players,pos,owner,blast);
+        if ( index == 0 ) AWBlastWave.StartAt(this,center,unweld,players.Count==0 ? 1f : players[0].Weight);
     }
 }

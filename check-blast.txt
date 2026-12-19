@@ -1,5 +1,5 @@
 var scene=Game.ActiveScene;var p=Player.FindLocalPlayer();if(!p.IsValid())return "no player";var eye=p.EyeTransform;var sent=ResourceLibrary.Get<ScriptedEntity>("entity/aw_hvar.sent");var pos=eye.ForwardRay.Project(1490)-Vector3.Up*45;
 var go=GameObject.Clone(sent.Prefab,new CloneConfig {Transform=new Transform(pos,Rotation.Identity)});go.NetworkSpawn();await Task.Delay(150);go.GetComponent<Rigidbody>().MotionEnabled=false;go.WorldPosition=pos;
 var c=go.GetComponents<Component>().First(x=>x.GetType().Name=="ArcadeCharge");c.GetType().GetMethod("Remote").Invoke(c,new object[]{null,0f});await Task.Delay(420);
-var w=scene.GetAllComponents<Component>().LastOrDefault(x=>x.GetType().Name=="WarheadWave");
+var w=scene.GetAllComponents<Component>().LastOrDefault(x=>x.GetType().Name=="AWBlastWave");
 return new{valid=w.IsValid(),shake=w?.GetType().GetProperty("ShakeFrames")?.GetValue(w),pos=scene.Camera.WorldPosition.ToString(),cam=scene.Camera.WorldRotation.Angles().ToString(),particles=scene.GetAllComponents<ParticleEffect>().Sum(x=>x.Particles.Count()),health=p.Health};

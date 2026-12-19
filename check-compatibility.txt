@@ -1,0 +1,25 @@
+// Run in a disposable editor session with only Aftershock loaded.
+// Simulate other addons declaring names once used by our script.
+var scripts = Game.Scripting;
+var names = new[] { "Zone", "Puff", "Exposure", "HitBody", "BlastCover",
+    "BlastProfile", "MotorTrail", "RocketHints", "WarheadWave", "FalloutSystem", "WarheadsRemote" };
+var path = "entity/aw_compat_probe.csx";
+var source = string.Join("\n", names.Select(n => $"public sealed class {n} {{ public int Probe; }}"));
+var result = scripts.LoadFile(path, source);
+try
+{
+    if (!result.Success || !result.Published)
+        throw new Exception(string.Join("\n", result.Diagnostics));
+    var types = TypeLibrary.GetTypes().Select(x => x.TargetType).ToArray();
+    foreach (var name in names)
+        if (!types.Any(t => t.FullName == name && t.GetField("Probe") != null))
+            throw new Exception("Missing probe type " + name);
+    foreach (var name in new[] { "ArcadeCharge", "AWFalloutZone", "AWDetonator", "AWBlastWave" })
+        if (!types.Any(t => t.FullName == name))
+            throw new Exception("Missing addon type " + name);
+    return new { loaded = names.Length, result.RequiresReload };
+}
+finally
+{
+    if (result.Published) scripts.RemoveFile(path);
+}

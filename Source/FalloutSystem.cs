@@ -1,14 +1,14 @@
-public sealed class FalloutSystem : Component
+public sealed class AWFalloutSystem : Component
 {
     const float Duration = 60f;
     const float GrainDuration = 30f;
     const float GrainPeak = .18f;
 
-    public class Zone
+    public sealed class AWFalloutZone
     {
         public Vector3 Center;
         public float Start, RangeSquared, CoreSquared;
-        public Zone(Vector3 center, float radius, float start, bool radioactive)
+        public AWFalloutZone(Vector3 center, float radius, float start, bool radioactive)
         {
             Center = center;
             Start = start;
@@ -19,7 +19,7 @@ public sealed class FalloutSystem : Component
         }
     }
 
-    readonly List<Zone> zones = new();
+    readonly List<AWFalloutZone> zones = new();
     readonly SoundFile[] ticks = new SoundFile[3];
     float clock, nextTick, nextDamage = 1f;
     FilmGrain grain;
@@ -28,16 +28,16 @@ public sealed class FalloutSystem : Component
     public int ActiveZones => zones.Count;
     public int Clicks { get; private set; }
 
-    public static FalloutSystem Get(Scene scene) =>
-        scene.GetAllComponents<FalloutSystem>().FirstOrDefault() ??
-        new GameObject(true,"AW fallout").AddComponent<FalloutSystem>();
+    public static AWFalloutSystem Get(Scene scene) =>
+        scene.GetAllComponents<AWFalloutSystem>().FirstOrDefault() ??
+        new GameObject(true,"AW fallout").AddComponent<AWFalloutSystem>();
 
     public void Add(Vector3 center, float radius, bool radioactive)
     {
-        zones.Add(new Zone(center,radius,clock,radioactive));
+        zones.Add(new AWFalloutZone(center,radius,clock,radioactive));
         if (zones.Count != 1) return;
         for (int i=0; i<ticks.Length; i++)
-            ticks[i] = WarheadWave.SoundAt(i);
+            ticks[i] = AWBlastWave.SoundAt(i);
     }
 
     // Only the host deals damage. A respawn creates a new Player, so look up

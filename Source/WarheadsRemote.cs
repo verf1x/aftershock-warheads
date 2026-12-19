@@ -1,5 +1,5 @@
 [Icon("settings_remote"), Title("AW Detonator"), ClassName("aw_detonator"), Group("#tool.group.tools")]
-public sealed class WarheadsRemote : ToolMode
+public sealed class AWDetonator : ToolMode
 {
     readonly Dictionary<ArcadeCharge, float> linked = new();
     float seconds;

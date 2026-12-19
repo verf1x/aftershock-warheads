@@ -1,4 +1,4 @@
-public sealed class MotorTrail : Component
+public sealed class AWMotorTrail : Component
 {
     ArcadeCharge rocket;
     ParticleEffect smoke, exhaust;
@@ -12,7 +12,7 @@ public sealed class MotorTrail : Component
         
         var go=new GameObject(true,"AW motor wake");
         go.WorldPosition=source.WorldPosition;
-        var trail=go.AddComponent<MotorTrail>();
+        var trail=go.AddComponent<AWMotorTrail>();
         trail.rocket=source;
         var camera=source.Scene.Camera;
         if(camera.IsValid())

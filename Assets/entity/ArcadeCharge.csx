@@ -37,7 +37,7 @@ public sealed class ArcadeCharge : Component, Component.IPressable
     bool unweld = true;
     float drag;
     Rigidbody body;
-    RocketHints hints;
+    AWRocketHints hints;
 
     protected override void OnStart()
     {
@@ -45,7 +45,7 @@ public sealed class ArcadeCharge : Component, Component.IPressable
         var key = GameObject.PrefabInstanceSource ?? GameObject.Name;
         if ( key.StartsWith("entity/") ) key = key.Substring(7);
         if ( key.EndsWith(".prefab") ) key = key.Substring(0,key.Length-7);
-        if ( BlastProfile.All.TryGetValue(key, out var profile) )
+        if ( AWBlastProfile.All.TryGetValue(key, out var profile) )
         {
             Radius = profile.Radius;
             Power = profile.Damage;
@@ -53,11 +53,11 @@ public sealed class ArcadeCharge : Component, Component.IPressable
             unweld = profile.Unweld;
         }
         Pulses = Mode == "cluster" ? 16 : Mode == "sparks" ? 4 : 1;
-        if (Mode == "wave" || Mode == "fallout" || Radius >= 14000) WarheadWave.Prepare();
+        if (Mode == "wave" || Mode == "fallout" || Radius >= 14000) AWBlastWave.Prepare();
         if (Rocket)
         {
-            hints = Scene.GetAllComponents<RocketHints>().FirstOrDefault()
-                ?? new GameObject(true,"AW input").AddComponent<RocketHints>();
+            hints = Scene.GetAllComponents<AWRocketHints>().FirstOrDefault()
+                ?? new GameObject(true,"AW input").AddComponent<AWRocketHints>();
             hints.Rockets++;
         }
         var prop = GetComponent<Prop>();
@@ -112,7 +112,7 @@ public sealed class ArcadeCharge : Component, Component.IPressable
         if(Rpc.Caller!=null && Rpc.Caller!=user.Network.Owner && !Rpc.Caller.IsHost)return;
         var eye=user.GetComponent<Player>()?.EyeTransform.Position ?? user.WorldPosition;
         var closest=GetComponent<Collider>()?.FindClosestPoint(eye) ?? WorldPosition;
-        if ( eye.Distance(closest) > (Rocket ? RocketHints.RocketReach + 12f : 300f) ) return;
+        if ( eye.Distance(closest) > (Rocket ? AWRocketHints.RocketReach + 12f : 300f) ) return;
         if ( Rocket )
         {
             if ( launched ) return;
@@ -230,7 +230,7 @@ public sealed class ArcadeCharge : Component, Component.IPressable
         {
             ignited = true;
             BeginArm(owner);
-            MotorTrail.Follow(this);
+            AWMotorTrail.Follow(this);
         }
         float dt = Time.Delta;
         var axis = WorldRotation.Forward;
@@ -267,7 +267,7 @@ public sealed class ArcadeCharge : Component, Component.IPressable
         bool bomblet = Mode == "cluster" && index > 0;
         float radius = bomblet ? 300f : Radius;
         float damage = bomblet ? 100f : Power;
-        var players = BlastCover.Measure(this,pos,radius,damage);
+        var players = AWBlastCover.Measure(this,pos,radius,damage);
         var blast = Explosion.Spawn( new ExplosionEvent
         {
             Source = GameObject, Attacker = owner, Position = pos, Rotation = Rotation.Identity,
@@ -275,12 +275,12 @@ public sealed class ArcadeCharge : Component, Component.IPressable
             ForceScale = MathF.Min( Push, 1.8f )
         } );
         if ( !blast.IsValid() ) return;
-        BlastCover.Apply(players,pos,owner,blast);
-        if ( index == 0 ) WarheadWave.StartAt(this,center,unweld,players.Count==0 ? 1f : players[0].Weight);
+        AWBlastCover.Apply(players,pos,owner,blast);
+        if ( index == 0 ) AWBlastWave.StartAt(this,center,unweld,players.Count==0 ? 1f : players[0].Weight);
     }
 }
 
-public sealed class RocketHints : Component
+public sealed class AWRocketHints : Component
 {
     internal const float RocketReach = 4096f;
     internal int Rockets;
@@ -324,8 +324,8 @@ public sealed class RocketHints : Component
     }
 }
 
-public class BlastProfile { public float Radius; public float Damage; public float Push; public bool Unweld; public BlastProfile(float Radius, float Damage, float Push, bool Unweld){this.Radius=Radius;this.Damage=Damage;this.Push=Push;this.Unweld=Unweld;}
-    internal static readonly Dictionary<string, BlastProfile> All = new(StringComparer.OrdinalIgnoreCase)
+public sealed class AWBlastProfile { public float Radius; public float Damage; public float Push; public bool Unweld; public AWBlastProfile(float Radius, float Damage, float Push, bool Unweld){this.Radius=Radius;this.Damage=Damage;this.Push=Push;this.Unweld=Unweld;}
+    internal static readonly Dictionary<string, AWBlastProfile> All = new(StringComparer.OrdinalIgnoreCase)
     {
         ["aw_agm62"] = new(2250f, 19000f, 1.779f, true),
         ["aw_agm62nuke"] = new(20500f, 375000f, 3.278f, true),
@@ -403,9 +403,9 @@ public class BlastProfile { public float Radius; public float Damage; public flo
     };
 }
 
-internal static class BlastCover
+internal static class AWBlastCover
 {
-    public class Exposure { public Player Player; public float Health; public float Armour; public float Loss; public float Weight; public Exposure(Player Player, float Health, float Armour, float Loss, float Weight){this.Player=Player;this.Health=Health;this.Armour=Armour;this.Loss=Loss;this.Weight=Weight;}}
+    public sealed class AWBlastExposure { public Player Player; public float Health; public float Armour; public float Loss; public float Weight; public AWBlastExposure(Player Player, float Health, float Armour, float Loss, float Weight){this.Player=Player;this.Health=Health;this.Armour=Armour;this.Loss=Loss;this.Weight=Weight;}}
 
     static int Layers(Scene scene, Vector3 start, Vector3 finish, GameObject source, GameObject target)
     {
@@ -428,9 +428,9 @@ internal static class BlastCover
         0 => 1f, 1 => .38f, 2 => .14f, 3 => .05f, _ => .018f
     };
 
-    internal static List<Exposure> Measure(ArcadeCharge source, Vector3 origin, float radius, float damage)
+    internal static List<AWBlastExposure> Measure(ArcadeCharge source, Vector3 origin, float radius, float damage)
     {
-        var result = new List<Exposure>();
+        var result = new List<AWBlastExposure>();
         if(!Networking.IsHost || damage<=0 || radius<=0) return result;
         float baseLoss=damage<=150?damage:150+100*MathF.Log10(damage/150f);
         foreach(var p in source.Scene.GetAllComponents<Player>())
@@ -455,7 +455,7 @@ internal static class BlastCover
         return result;
     }
 
-    internal static void Apply(List<Exposure> targets, Vector3 origin, GameObject attacker, GameObject explosion)
+    internal static void Apply(List<AWBlastExposure> targets, Vector3 origin, GameObject attacker, GameObject explosion)
     {
         if(!explosion.IsValid()) return;
         foreach(var exposure in targets)
@@ -478,7 +478,7 @@ internal static class BlastCover
     }
 }
 
-public sealed class MotorTrail : Component
+public sealed class AWMotorTrail : Component
 {
     ArcadeCharge rocket;
     ParticleEffect smoke, exhaust;
@@ -492,7 +492,7 @@ public sealed class MotorTrail : Component
         
         var go=new GameObject(true,"AW motor wake");
         go.WorldPosition=source.WorldPosition;
-        var trail=go.AddComponent<MotorTrail>();
+        var trail=go.AddComponent<AWMotorTrail>();
         trail.rocket=source;
         var camera=source.Scene.Camera;
         if(camera.IsValid())
@@ -588,9 +588,9 @@ public sealed class MotorTrail : Component
     }
 }
 
-public sealed class WarheadWave : Component, Local.IPlayerEvents
+public sealed class AWBlastWave : Component, Local.IPlayerEvents
 {
-    public class HitBody {public Rigidbody body; public float distance;} readonly List<HitBody> targets = new();
+    public sealed class AWHitBody {public Rigidbody body; public float distance;} readonly List<AWHitBody> targets = new();
     float age, reach, speed, energy, size, duration;
     int next;
     bool airborne;
@@ -602,7 +602,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
     float checkLoad;
     readonly int[] oldCount = new int[15];
     float transmission, step, impulse, shock, shakeStart, shakeAmount, shakeDuration;
-    readonly List<HitBody> pushed = new();
+    readonly List<AWHitBody> pushed = new();
     float nextPass;
     int cursor;
     public int ShakeFrames { get; private set; }
@@ -622,7 +622,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
         camera.WorldPosition += (Vector3.Up*pitch+camera.WorldRotation.Right*yaw)*(gain*.63f);
     }
     bool arrived;
-    public class Puff
+    public sealed class AWCloudPuff
     {
         public Particle p;
         public float a, r, h, k, spin, turn, tilt, wind, bias;
@@ -630,7 +630,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
         public Vector3 lastPosition;
         public float lastTime;
     }
-    readonly List<Puff>[] bands = new List<Puff>[15];
+    readonly List<AWCloudPuff>[] bands = new List<AWCloudPuff>[15];
     static readonly Dictionary<string, Sprite> sprites = new();
     static readonly SoundFile[] sounds = new SoundFile[4];
 
@@ -666,7 +666,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
     {
         var go = new GameObject(true,"AW blast front");
         go.WorldPosition = pos;
-        var wave = go.AddComponent<WarheadWave>();
+        var wave = go.AddComponent<AWBlastWave>();
         wave.transmission = transmission;
         wave.Init(source, unweld);
     }
@@ -697,7 +697,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
                 float d2 = (body.WorldPosition-origin).LengthSquared;
                 if (d2 > radiusSquared || !body.PhysicsBody.IsValid()) continue;
                 if (body.GameObject.Tags.Has("world") || IsCharacter(body.GameObject)) continue;
-                targets.Add(new HitBody {body=body,distance=MathF.Sqrt(d2)});
+                targets.Add(new AWHitBody {body=body,distance=MathF.Sqrt(d2)});
             }
             targets.Sort((a,b)=>a.distance.CompareTo(b.distance));
         }
@@ -707,7 +707,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
             .WithoutTags("trigger").IgnoreGameObjectHierarchy(source.GameObject).Run();
         airborne=!down.Hit;
         floorZ=down.Hit ? down.EndPosition.z-WorldPosition.z : 0;
-        if(mushroom) FalloutSystem.Get(Scene)?.Add(WorldPosition,reach,source.Mode == "wave" || salted);
+        if(mushroom) AWFalloutSystem.Get(Scene)?.Add(WorldPosition,reach,source.Mode == "wave" || salted);
         flash = GameObject.AddComponent<PointLight>();
         flash.Shadows = false;
         flash.Radius = MathF.Min(15000f, size*3.2f);
@@ -718,7 +718,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
         burst = Layer("flash01",true);
         if(!gas && energy>0) embers=Layer("glow_simple_01",true);
         // Keep overlapping explosions within the particle budget.
-        int divisor = Math.Clamp(Scene.GetAllComponents<WarheadWave>().Count()/3,1,6);
+        int divisor = Math.Clamp(Scene.GetAllComponents<AWBlastWave>().Count()/3,1,6);
         total = (mushroom?52:ground?38:26)/divisor;
         if (mushroom)
         {
@@ -786,7 +786,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
         var p = fx.Emit(WorldPosition);
         if (p is null) return;
         float k = Game.Random.Float(.6f,1.3f);
-        var point = new Puff
+        var point = new AWCloudPuff
         {
             p=p, a=a, r=r, h=h, k=k, wind=h*.42f, tilt=(h-.5f)*58,
             turn=k*12f, spin=(layer>=10 ? 1f : k)*.65f
@@ -846,7 +846,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
                 }
                 break;
         }
-        if (bands[layer] == null) bands[layer] = new List<Puff>();
+        if (bands[layer] == null) bands[layer] = new List<AWCloudPuff>();
         bands[layer].Add(point);
     }
 
@@ -939,7 +939,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
                 if (age >= checkLoad)
                 {
                     int clouds = 0;
-                    foreach (var other in Scene.GetAllComponents<WarheadWave>())
+                    foreach (var other in Scene.GetAllComponents<AWBlastWave>())
                         if (other.mushroom) clouds++;
                     stride = clouds <= 1 ? 1 : Math.Clamp(clouds+2, 3, 12);
                     checkLoad = age + .2f;
@@ -1191,17 +1191,17 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
     }
 }
 
-public sealed class FalloutSystem : Component
+public sealed class AWFalloutSystem : Component
 {
     const float Duration = 60f;
     const float GrainDuration = 30f;
     const float GrainPeak = .18f;
 
-    public class Zone
+    public sealed class AWFalloutZone
     {
         public Vector3 Center;
         public float Start, RangeSquared, CoreSquared;
-        public Zone(Vector3 center, float radius, float start, bool radioactive)
+        public AWFalloutZone(Vector3 center, float radius, float start, bool radioactive)
         {
             Center = center;
             Start = start;
@@ -1212,7 +1212,7 @@ public sealed class FalloutSystem : Component
         }
     }
 
-    readonly List<Zone> zones = new();
+    readonly List<AWFalloutZone> zones = new();
     readonly SoundFile[] ticks = new SoundFile[3];
     float clock, nextTick, nextDamage = 1f;
     FilmGrain grain;
@@ -1221,16 +1221,16 @@ public sealed class FalloutSystem : Component
     public int ActiveZones => zones.Count;
     public int Clicks { get; private set; }
 
-    public static FalloutSystem Get(Scene scene) =>
-        scene.GetAllComponents<FalloutSystem>().FirstOrDefault() ??
-        new GameObject(true,"AW fallout").AddComponent<FalloutSystem>();
+    public static AWFalloutSystem Get(Scene scene) =>
+        scene.GetAllComponents<AWFalloutSystem>().FirstOrDefault() ??
+        new GameObject(true,"AW fallout").AddComponent<AWFalloutSystem>();
 
     public void Add(Vector3 center, float radius, bool radioactive)
     {
-        zones.Add(new Zone(center,radius,clock,radioactive));
+        zones.Add(new AWFalloutZone(center,radius,clock,radioactive));
         if (zones.Count != 1) return;
         for (int i=0; i<ticks.Length; i++)
-            ticks[i] = WarheadWave.SoundAt(i);
+            ticks[i] = AWBlastWave.SoundAt(i);
     }
 
     // Only the host deals damage. A respawn creates a new Player, so look up
@@ -1330,7 +1330,7 @@ public sealed class FalloutSystem : Component
 }
 
 [Icon("settings_remote"), Title("AW Detonator"), ClassName("aw_detonator"), Group("#tool.group.tools")]
-public sealed class WarheadsRemote : ToolMode
+public sealed class AWDetonator : ToolMode
 {
     readonly Dictionary<ArcadeCharge, float> linked = new();
     float seconds;

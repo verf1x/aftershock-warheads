@@ -2,7 +2,7 @@ var scene=Game.ActiveScene;
 var player=Player.FindLocalPlayer();
 if(!player.IsValid()||scene.Name!="Flatgrass")return "Start a disposable game on Flatgrass";
 var result=new List<string>();
-var profile=TypeLibrary.GetType("WarheadWave").TargetType.GetMethod("StartAt");
+var profile=TypeLibrary.GetType("AWBlastWave").TargetType.GetMethod("StartAt");
 var timer=System.Diagnostics.Stopwatch.StartNew();
 async Task Sample(string label,int ms){
     var start=Application.FrameCount;
@@ -35,7 +35,7 @@ foreach(var (key,count) in new[]{("mk82",6),("fatman_norm",1),("fatman_norm",4)}
     await Sample(tag+" early",1900);
     await Sample(tag+" mid",2600);
     if(key!="mk82")await Sample(tag+" late",3300);
-    foreach(var x in scene.GetAllComponents<Component>().Where(x=>x.GetType().Name is "WarheadWave" or "FalloutSystem").ToArray())x.GameObject.Destroy();
+    foreach(var x in scene.GetAllComponents<Component>().Where(x=>x.GetType().Name is "AWBlastWave" or "AWFalloutSystem").ToArray())x.GameObject.Destroy();
     await Task.Delay(150);
 }
 return result;

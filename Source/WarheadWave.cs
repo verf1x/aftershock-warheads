@@ -1,6 +1,6 @@
-public sealed class WarheadWave : Component, Local.IPlayerEvents
+public sealed class AWBlastWave : Component, Local.IPlayerEvents
 {
-    public class HitBody {public Rigidbody body; public float distance;} readonly List<HitBody> targets = new();
+    public sealed class AWHitBody {public Rigidbody body; public float distance;} readonly List<AWHitBody> targets = new();
     float age, reach, speed, energy, size, duration;
     int next;
     bool airborne;
@@ -12,7 +12,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
     float checkLoad;
     readonly int[] oldCount = new int[15];
     float transmission, step, impulse, shock, shakeStart, shakeAmount, shakeDuration;
-    readonly List<HitBody> pushed = new();
+    readonly List<AWHitBody> pushed = new();
     float nextPass;
     int cursor;
     public int ShakeFrames { get; private set; }
@@ -32,7 +32,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
         camera.WorldPosition += (Vector3.Up*pitch+camera.WorldRotation.Right*yaw)*(gain*.63f);
     }
     bool arrived;
-    public class Puff
+    public sealed class AWCloudPuff
     {
         public Particle p;
         public float a, r, h, k, spin, turn, tilt, wind, bias;
@@ -40,7 +40,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
         public Vector3 lastPosition;
         public float lastTime;
     }
-    readonly List<Puff>[] bands = new List<Puff>[15];
+    readonly List<AWCloudPuff>[] bands = new List<AWCloudPuff>[15];
     static readonly Dictionary<string, Sprite> sprites = new();
     static readonly SoundFile[] sounds = new SoundFile[4];
 
@@ -76,7 +76,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
     {
         var go = new GameObject(true,"AW blast front");
         go.WorldPosition = pos;
-        var wave = go.AddComponent<WarheadWave>();
+        var wave = go.AddComponent<AWBlastWave>();
         wave.transmission = transmission;
         wave.Init(source, unweld);
     }
@@ -107,7 +107,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
                 float d2 = (body.WorldPosition-origin).LengthSquared;
                 if (d2 > radiusSquared || !body.PhysicsBody.IsValid()) continue;
                 if (body.GameObject.Tags.Has("world") || IsCharacter(body.GameObject)) continue;
-                targets.Add(new HitBody {body=body,distance=MathF.Sqrt(d2)});
+                targets.Add(new AWHitBody {body=body,distance=MathF.Sqrt(d2)});
             }
             targets.Sort((a,b)=>a.distance.CompareTo(b.distance));
         }
@@ -117,7 +117,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
             .WithoutTags("trigger").IgnoreGameObjectHierarchy(source.GameObject).Run();
         airborne=!down.Hit;
         floorZ=down.Hit ? down.EndPosition.z-WorldPosition.z : 0;
-        if(mushroom) FalloutSystem.Get(Scene)?.Add(WorldPosition,reach,source.Mode == "wave" || salted);
+        if(mushroom) AWFalloutSystem.Get(Scene)?.Add(WorldPosition,reach,source.Mode == "wave" || salted);
         flash = GameObject.AddComponent<PointLight>();
         flash.Shadows = false;
         flash.Radius = MathF.Min(15000f, size*3.2f);
@@ -128,7 +128,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
         burst = Layer("flash01",true);
         if(!gas && energy>0) embers=Layer("glow_simple_01",true);
         // Keep overlapping explosions within the particle budget.
-        int divisor = Math.Clamp(Scene.GetAllComponents<WarheadWave>().Count()/3,1,6);
+        int divisor = Math.Clamp(Scene.GetAllComponents<AWBlastWave>().Count()/3,1,6);
         total = (mushroom?52:ground?38:26)/divisor;
         if (mushroom)
         {
@@ -196,7 +196,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
         var p = fx.Emit(WorldPosition);
         if (p is null) return;
         float k = Game.Random.Float(.6f,1.3f);
-        var point = new Puff
+        var point = new AWCloudPuff
         {
             p=p, a=a, r=r, h=h, k=k, wind=h*.42f, tilt=(h-.5f)*58,
             turn=k*12f, spin=(layer>=10 ? 1f : k)*.65f
@@ -256,7 +256,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
                 }
                 break;
         }
-        if (bands[layer] == null) bands[layer] = new List<Puff>();
+        if (bands[layer] == null) bands[layer] = new List<AWCloudPuff>();
         bands[layer].Add(point);
     }
 
@@ -349,7 +349,7 @@ public sealed class WarheadWave : Component, Local.IPlayerEvents
                 if (age >= checkLoad)
                 {
                     int clouds = 0;
-                    foreach (var other in Scene.GetAllComponents<WarheadWave>())
+                    foreach (var other in Scene.GetAllComponents<AWBlastWave>())
                         if (other.mushroom) clouds++;
                     stride = clouds <= 1 ? 1 : Math.Clamp(clouds+2, 3, 12);
                     checkLoad = age + .2f;

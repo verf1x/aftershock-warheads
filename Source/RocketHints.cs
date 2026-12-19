@@ -1,4 +1,4 @@
-public sealed class RocketHints : Component
+public sealed class AWRocketHints : Component
 {
     internal const float RocketReach = 4096f;
     internal int Rockets;

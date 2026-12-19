@@ -1,5 +1,5 @@
-public class BlastProfile { public float Radius; public float Damage; public float Push; public bool Unweld; public BlastProfile(float Radius, float Damage, float Push, bool Unweld){this.Radius=Radius;this.Damage=Damage;this.Push=Push;this.Unweld=Unweld;}
-    internal static readonly Dictionary<string, BlastProfile> All = new(StringComparer.OrdinalIgnoreCase)
+public sealed class AWBlastProfile { public float Radius; public float Damage; public float Push; public bool Unweld; public AWBlastProfile(float Radius, float Damage, float Push, bool Unweld){this.Radius=Radius;this.Damage=Damage;this.Push=Push;this.Unweld=Unweld;}
+    internal static readonly Dictionary<string, AWBlastProfile> All = new(StringComparer.OrdinalIgnoreCase)
     {
         ["aw_agm62"] = new(2250f, 19000f, 1.779f, true),
         ["aw_agm62nuke"] = new(20500f, 375000f, 3.278f, true),

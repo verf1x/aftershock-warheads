@@ -1,9 +1,9 @@
 var scene=Game.ActiveScene;
 var p=Player.FindLocalPlayer();
 if(!p.IsValid() || p.IsSpawnProtected || p.Health<70 || scene.Name!="Flatgrass")return "Use a fresh Flatgrass player after protection ends";
-var old=scene.GetAllComponents<Component>().FirstOrDefault(c=>c.GetType().Name=="FalloutSystem");
+var old=scene.GetAllComponents<Component>().FirstOrDefault(c=>c.GetType().Name=="AWFalloutSystem");
 if(old.IsValid())return "Run after earlier fallout clears";
-var t=TypeLibrary.GetType("FalloutSystem").TargetType;
+var t=TypeLibrary.GetType("AWFalloutSystem").TargetType;
 var f=(Component)t.GetMethod("Get").Invoke(null,new object[]{scene});
 var pos=p.WorldPosition;
 var logs=new List<string>();
