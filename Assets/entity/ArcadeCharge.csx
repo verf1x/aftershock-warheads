@@ -45,23 +45,32 @@ public sealed class ArcadeCharge : Component, Component.IPressable
         var key = GameObject.PrefabInstanceSource ?? GameObject.Name;
         if ( key.StartsWith("entity/") ) key = key.Substring(7);
         if ( key.EndsWith(".prefab") ) key = key.Substring(0,key.Length-7);
+        var prop = GetComponent<Prop>();
+        var model = prop.Model;
+        // Saved or duplicated objects can lose the prefab path.
+        const string folder = "entity/airframes/";
+        if (model.IsValid() && model.Name.StartsWith(folder) && model.Name.EndsWith(".vmdl"))
+            key = "aw_" + model.Name.Substring(folder.Length,model.Name.Length-folder.Length-5);
         if ( AWBlastProfile.All.TryGetValue(key, out var profile) )
         {
             Radius = profile.Radius;
             Power = profile.Damage;
             Push = profile.Push;
             unweld = profile.Unweld;
+            if (key == "aw_dirtybomb") Mode = "radiological";
+            WaveStep = 1000f;
+            WaveKick = Push * 135f;
+            Shock = Math.Clamp(Radius/3400f, .12f, 9f);
         }
         Pulses = Mode == "cluster" ? 16 : Mode == "sparks" ? 4 : 1;
-        if (Mode == "wave" || Mode == "fallout" || Radius >= 14000) AWBlastWave.Prepare();
+        if (Push>0 && Mode!="cloud") AWBlastWave.PrepareMeshes();
+        if (Mode == "wave" || Mode == "fallout") AWBlastWave.Prepare();
         if (Rocket)
         {
             hints = Scene.GetAllComponents<AWRocketHints>().FirstOrDefault()
                 ?? new GameObject(true,"AW input").AddComponent<AWRocketHints>();
             hints.Rockets++;
         }
-        var prop = GetComponent<Prop>();
-        var model = prop.Model;
         if(Rocket && model.IsValid())
         {
             nose = MathF.Max(1f, model.Bounds.Maxs.x);
@@ -258,6 +267,11 @@ public sealed class ArcadeCharge : Component, Component.IPressable
     void Pulse()
     {
         var pos = center;
+        if (Mode == "practice" || Mode == "sparks")
+        {
+            AWBlastWave.Marker(pos, Mode == "practice");
+            return;
+        }
         if ( index > 0 )
         {
             float angle = index * 2.4f;
@@ -324,83 +338,83 @@ public sealed class AWRocketHints : Component
     }
 }
 
-public sealed class AWBlastProfile { public float Radius; public float Damage; public float Push; public bool Unweld; public AWBlastProfile(float Radius, float Damage, float Push, bool Unweld){this.Radius=Radius;this.Damage=Damage;this.Push=Push;this.Unweld=Unweld;}
-    internal static readonly Dictionary<string, AWBlastProfile> All = new(StringComparer.OrdinalIgnoreCase)
+// Sandbox units. Share one profile across variants carrying the same charge.
+// Radius, damage and prop impulse rise together within each family.
+public sealed class AWBlastProfile
+{
+    public float Radius, Damage, Push;
+    public bool Unweld;
+
+    public AWBlastProfile(float radius, float damage, float push)
     {
-        ["aw_agm62"] = new(2250f, 19000f, 1.779f, true),
-        ["aw_agm62nuke"] = new(20500f, 375000f, 3.278f, true),
-        ["aw_aim"] = new(600f, 1652f, 1.204f, true),
-        ["aw_balls"] = new(900f, 0f, 0f, true),
-        ["aw_b61"] = new(16500f, 275000f, 3.026f, true),
-        ["aw_barrel"] = new(100f, 150f, 0.999f, true),
-        ["aw_blockbuster"] = new(3250f, 20000f, 1.761f, true),
-        ["aw_blu82"] = new(7000f, 30000f, 2.218f, true),
-        ["aw_bolt"] = new(2850f, 6000f, 1.881f, true),
-        ["aw_c4"] = new(900f, 150f, 1.342f, true),
-        ["aw_castle"] = new(95000f, 26500000f, 5f, true),
-        ["aw_cbu"] = new(100f, 200f, 0.801f, true),
-        ["aw_dirtybomb"] = new(7500f, 23000f, 2.451f, true),
-        ["aw_fab100"] = new(40f, 1360f, 0.935f, true),
-        ["aw_fab50"] = new(100f, 120f, 1.137f, true),
-        ["aw_fab250"] = new(1400f, 3000f, 1.607f, true),
-        ["aw_fab500"] = new(2850f, 6000f, 1.881f, true),
-        ["aw_fab5000"] = new(8850f, 16000f, 2.579f, true),
-        ["aw_fae"] = new(2500f, 16000f, 1.641f, true),
-        ["aw_falcon"] = new(14500f, 265024f, 2.94f, true),
-        ["aw_fart"] = new(900f, 150000f, 1.342f, true),
-        ["aw_fatman"] = new(14500f, 270000f, 3.031f, true),
-        ["aw_fatman_norm"] = new(65000f, 23500000f, 5f, true),
-        ["aw_foab"] = new(13550f, 145000f, 2.962f, true),
-        ["aw_gadget"] = new(45000f, 23500000f, 4.781f, true),
-        ["aw_gas_canister"] = new(600f, 100f, 1.247f, true),
-        ["aw_gbu28"] = new(2050f, 13000f, 1.742f, true),
-        ["aw_gp100"] = new(1500f, 2420f, 1.491f, true),
-        ["aw_gp1000lb"] = new(5000f, 23000f, 1.996f, true),
-        ["aw_grandslam"] = new(8800f, 130000f, 2.574f, true),
-        ["aw_harpoon"] = new(2800f, 26524f, 1.691f, true),
-        ["aw_hvar"] = new(1200f, 2652f, 1.378f, true),
-        ["aw_jdam"] = new(3200f, 16000f, 1.936f, true),
-        ["aw_littleboy"] = new(45000f, 23500000f, 4.781f, true),
-        ["aw_littleboy_fizzle"] = new(13900f, 265000f, 2.987f, true),
-        ["aw_m118"] = new(2500f, 12500f, 1.823f, true),
-        ["aw_m388"] = new(11500f, 150000f, 2.848f, true),
-        ["aw_m390"] = new(2500f, 0f, 0f, true),
-        ["aw_m61"] = new(400f, 135f, 0.988f, false),
-        ["aw_m64"] = new(1400f, 3000f, 1.607f, true),
-        ["aw_m65"] = new(2550f, 6000f, 1.831f, true),
-        ["aw_mark77"] = new(2500f, 16000f, 1.641f, true),
-        ["aw_mk5"] = new(65000f, 23500000f, 5f, true),
-        ["aw_mk5_dirt"] = new(20500f, 270000f, 3.421f, true),
-        ["aw_mk82"] = new(2050f, 13000f, 1.742f, true),
-        ["aw_mk83"] = new(3200f, 17000f, 1.936f, true),
-        ["aw_mk84"] = new(5000f, 18000f, 2.178f, true),
-        ["aw_moab"] = new(10650f, 135000f, 2.779f, true),
-        ["aw_mop"] = new(8000f, 360000f, 2.499f, true),
-        ["aw_no25"] = new(1400f, 3000f, 1.607f, true),
-        ["aw_no50"] = new(2850f, 6000f, 1.881f, true),
-        ["aw_no80"] = new(5000f, 18000f, 2.178f, true),
-        ["aw_r17"] = new(4800f, 45000f, 2.154f, true),
-        ["aw_rds1"] = new(20000f, 5000000f, 3.391f, true),
-        ["aw_sc1800"] = new(3000f, 17500f, 1.853f, true),
-        ["aw_shell_he"] = new(200f, 1200f, 1.07f, true),
-        ["aw_shell_in"] = new(200f, 1300f, 1.07f, true),
-        ["aw_shell_mustard"] = new(200f, 300f, 1.07f, true),
-        ["aw_sm2"] = new(21500f, 265024f, 3.389f, true),
-        ["aw_sparrow"] = new(2800f, 22000f, 1.691f, true),
-        ["aw_t12"] = new(6800f, 260000f, 2.38f, true),
-        ["aw_taepodong"] = new(8800f, 145000f, 2.574f, true),
-        ["aw_tallboy"] = new(5800f, 125000f, 2.272f, true),
-        ["aw_thin_man"] = new(12500f, 270000f, 2.883f, true),
-        ["aw_tannerite"] = new(900f, 150f, 1.342f, true),
-        ["aw_tnt"] = new(300f, 150f, 1.124f, true),
-        ["aw_tim"] = new(1400f, 26524f, 1.425f, true),
-        ["aw_trash"] = new(900f, 0f, 0f, true),
-        ["aw_tomahawk"] = new(2800f, 26524f, 1.691f, true),
-        ["aw_tsar"] = new(115000f, 26500000f, 5f, true),
-        ["aw_type4"] = new(600f, 1652f, 1.204f, true),
-        ["aw_w88"] = new(70000f, 23500000f, 5f, true),
-        ["aw_w48"] = new(13700f, 268000f, 2.973f, true),
-    };
+        Radius = radius;
+        Damage = damage;
+        Push = push;
+        Unweld = push >= .85f;
+    }
+
+    internal static readonly Dictionary<string, AWBlastProfile> All = Build();
+
+    static void Group(Dictionary<string, AWBlastProfile> table, float radius, float damage, float push, string ids)
+    {
+        var profile = new AWBlastProfile(radius, damage, push);
+        foreach (var id in ids.Split(' ')) table.Add("aw_"+id, profile);
+    }
+
+    static Dictionary<string, AWBlastProfile> Build()
+    {
+        var t = new Dictionary<string, AWBlastProfile>(StringComparer.OrdinalIgnoreCase);
+        // Props, training rounds and special payloads. Cluster sub-blasts are separate.
+        Group(t, 90, 0, 0, "m390 balls trash");
+        Group(t, 150, 15, .08f, "fart");
+        Group(t, 220, 65, .18f, "shell_mustard");
+        Group(t, 250, 105, .38f, "gas_canister");
+        Group(t, 290, 135, .48f, "m61");
+        Group(t, 320, 155, .55f, "barrel");
+        Group(t, 350, 190, .60f, "tannerite");
+        Group(t, 380, 240, .65f, "tnt");
+        Group(t, 420, 290, .70f, "shell_in");
+        Group(t, 460, 360, .75f, "cbu");
+        Group(t, 510, 470, .81f, "c4");
+        Group(t, 560, 610, .86f, "dirtybomb");
+        Group(t, 640, 850, .95f, "shell_he type4");
+        Group(t, 760, 1100, 1.04f, "aim hvar");
+        Group(t, 890, 1450, 1.12f, "fab50");
+        Group(t, 1050, 1950, 1.21f, "sparrow");
+        Group(t, 1200, 2600, 1.31f, "tim fab100 gp100");
+        Group(t, 1420, 3400, 1.42f, "sm2");
+        // Fire bombs trade pressure for a broad, long-lived flame.
+        Group(t, 1550, 2200, 1.05f, "fae mark77");
+
+        // General purpose, guided and penetrating bombs.
+        Group(t, 2050, 6200, 1.68f, "fab250 no25 m64 mk82 gp1000lb harpoon");
+        Group(t, 2500, 8800, 1.84f, "agm62 bolt");
+        Group(t, 3100, 12500, 2.01f, "fab500 no50 m65 mk83 jdam tomahawk gbu28");
+        Group(t, 3750, 17000, 2.17f, "no80 r17 taepodong");
+        Group(t, 4500, 23000, 2.34f, "mk84 m118");
+        Group(t, 5100, 29500, 2.48f, "blockbuster");
+        Group(t, 5900, 40000, 2.63f, "sc1800");
+        Group(t, 6900, 56000, 2.82f, "tallboy mop");
+        Group(t, 7700, 69000, 2.95f, "fab5000");
+        Group(t, 8500, 85000, 3.08f, "grandslam");
+        Group(t, 9300, 102000, 3.19f, "blu82 t12");
+        Group(t, 10650, 135000, 3.32f, "moab");
+        Group(t, 12200, 165000, 3.45f, "foab");
+
+        // Compressed game scale. Salted variants retain the parent blast.
+        Group(t, 13200, 200000, 3.55f, "w48");
+        Group(t, 14500, 270000, 3.66f, "m388");
+        Group(t, 21500, 570000, 3.82f, "falcon");
+        Group(t, 32000, 1700000, 4.00f, "thin_man");
+        Group(t, 46000, 7000000, 4.24f, "littleboy littleboy_fizzle");
+        Group(t, 58000, 10500000, 4.45f, "gadget fatman fatman_norm rds1");
+        Group(t, 66000, 13200000, 4.60f, "b61");
+        Group(t, 73000, 15500000, 4.74f, "mk5 mk5_dirt agm62nuke");
+        Group(t, 82000, 19000000, 4.93f, "w88");
+        Group(t, 99500, 24500000, 5.20f, "castle");
+        Group(t, 115000, 28500000, 5.50f, "tsar");
+        return t;
+    }
 }
 
 internal static class AWBlastCover
@@ -633,6 +647,13 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
     readonly List<AWCloudPuff>[] bands = new List<AWCloudPuff>[15];
     static readonly Dictionary<string, Sprite> sprites = new();
     static readonly SoundFile[] sounds = new SoundFile[4];
+    static readonly Model[] meshes = new Model[2];
+
+    internal static void PrepareMeshes()
+    {
+        if (!meshes[0].IsValid()) meshes[0] = Model.Load("entity/airframes/aw_shard.vmdl");
+        if (!meshes[1].IsValid()) meshes[1] = Model.Load("entity/airframes/aw_billow.vmdl");
+    }
 
     internal static SoundFile SoundAt(int i)
     {
@@ -671,21 +692,41 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
         wave.Init(source, unweld);
     }
 
+    // Training and novelty rounds should never spawn Sandbox radius damage.
+    public static void Marker(Vector3 pos, bool practice)
+    {
+        var go = new GameObject(true,"AW marker");
+        go.WorldPosition = pos;
+        var wave = go.AddComponent<AWBlastWave>();
+        wave.duration = 1.4f;
+        var fx = wave.Layer(practice?"plume0":"glow_simple_01",!practice);
+        fx.Lifetime = 1.1f;
+        for(int i=0;i<14;i++)
+        {
+            var p=fx.Emit(pos);
+            if(p is null) break;
+            p.Size = Vector3.One*(practice?32f:6f);
+            p.Velocity = new Vector3(MathF.Cos(i*2.4f),MathF.Sin(i*2.4f),Game.Random.Float(.3f,1.8f))*(practice?42:145);
+            p.Color = practice ? new Color(.8f,.8f,.78f) : new Color(4,1.2f,.2f);
+        }
+    }
+
     void Init(ArcadeCharge source, bool unweld)
     {
         reach = source.Radius;
         energy = source.Push;
         release = unweld;
         salted = source.Mode == "fallout";
-        mushroom = source.Mode == "wave" || salted || reach >= 14000;
+        mushroom = source.Mode == "wave" || salted;
         ground = source.Mode == "quake" || source.Mode == "pressure";
         incendiary = source.Mode == "fire";
         gas = source.Mode == "cloud";
         step = MathF.Max(source.WaveStep,1000f);
-        impulse = MathF.Max(155f,source.WaveKick);
+        impulse = source.WaveKick;
         shock = source.Shock;
         speed = step*10f;
-        size = Math.Clamp(MathF.Pow(reach,0.74f)*(mushroom?2.36f:ground?3.9f:3.22f),90f,10700f);
+        size = mushroom ? 3100f + (reach-13200f)*.096f : MathF.Pow(reach,.74f)*2.85f;
+        size = Math.Clamp(size,65f,13200f);
         duration = mushroom ? 30f : (incendiary || gas ? 8f : ground ? 8f : 5f);
         if (Networking.IsHost && energy>0)
         {
@@ -707,7 +748,7 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
             .WithoutTags("trigger").IgnoreGameObjectHierarchy(source.GameObject).Run();
         airborne=!down.Hit;
         floorZ=down.Hit ? down.EndPosition.z-WorldPosition.z : 0;
-        if(mushroom) AWFalloutSystem.Get(Scene)?.Add(WorldPosition,reach,source.Mode == "wave" || salted);
+        if(mushroom || source.Mode == "radiological") AWFalloutSystem.Get(Scene)?.Add(WorldPosition,reach,true);
         flash = GameObject.AddComponent<PointLight>();
         flash.Shadows = false;
         flash.Radius = MathF.Min(15000f, size*3.2f);
@@ -718,8 +759,10 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
         burst = Layer("flash01",true);
         if(!gas && energy>0) embers=Layer("glow_simple_01",true);
         // Keep overlapping explosions within the particle budget.
-        int divisor = Math.Clamp(Scene.GetAllComponents<AWBlastWave>().Count()/3,1,6);
-        total = (mushroom?52:ground?38:26)/divisor;
+        int active = Scene.GetAllComponents<AWBlastWave>().Count();
+        int divisor = Math.Clamp(active/3,1,6);
+        total = Math.Max(3,(mushroom?52:ground?38:Math.Clamp((int)(reach/130)+9,9,32))/divisor);
+        if(!gas && energy>0) EmitMeshes(active);
         if (mushroom)
         {
             // The light and shock wave start immediately. Build the plume over
@@ -728,6 +771,86 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
         }
         EmitColumns(total);
         Animate();
+    }
+
+    ParticleEffect core;
+    float coreLife;
+
+    ParticleEffect Models(string name, int count, float life)
+    {
+        var model = meshes[name == "shard" ? 0 : 1];
+        if (!model.IsValid() || model.IsError) return null;
+        var child = new GameObject(true,"AW "+name);
+        child.Parent = GameObject;
+        child.LocalPosition = Vector3.Zero;
+        var fx = child.AddComponent<ParticleEffect>();
+        fx.Lifetime = life;
+        fx.MaxParticles = count;
+        var renderer = child.AddComponent<ParticleModelRenderer>();
+        renderer.CastShadows = false;
+        renderer.Choices = new List<ParticleModelRenderer.ModelEntry> { new ParticleModelRenderer.ModelEntry { Model = model } };
+        return fx;
+    }
+
+    // Native model particles have no network objects or damage callbacks.
+    void EmitMeshes(int active)
+    {
+        if (active > 12) return;
+        int divisor = Math.Clamp(active,1,6);
+        int pieces = Math.Max(5,Math.Clamp((int)(energy*17),9,64)/divisor);
+        var shards = Models("shard",pieces,2.4f);
+        if (shards.IsValid())
+        {
+            shards.Force = true;
+            shards.ForceDirection = Vector3.Down;
+            shards.ForceScale = 950f;
+            shards.AngularVelocity = new Vector3(380,225,120);
+            shards.Collision = active <= 2;
+            shards.Bounce = .28f;
+            shards.Friction = .55f;
+            shards.PushStrength = 0;
+            float velocity = Math.Clamp(size*2.7f,360f,5300f);
+            for (int i=0;i<pieces;i++)
+            {
+                float a=i*2.399963f;
+                var dir = new Vector3(MathF.Cos(a),MathF.Sin(a),Game.Random.Float(airborne?-.9f:.15f,1.35f)).Normal;
+                var p = shards.Emit(WorldPosition+dir*6);
+                if (p is null) break;
+                p.Velocity = dir*(velocity*Game.Random.Float(.48f,1.15f));
+                p.Angles = new Angles(a*60, i*37, i*81);
+                p.Size = Vector3.One*(Math.Clamp(size*.022f,3,44)*Game.Random.Float(.5f,1.65f));
+                p.Color = i%4==0 ? new Color(1,.19f,.025f) : new Color(.095f,.07f,.055f);
+            }
+        }
+        int count = Math.Max(4,(mushroom?14:10)/divisor);
+        coreLife = mushroom ? 2.45f : incendiary ? 1.65f : .84f;
+        core = Models("billow",count,coreLife+.15f);
+        if (!core.IsValid()) return;
+        for(int i=0;i<count;i++) core.Emit(WorldPosition);
+        RollCore();
+    }
+
+    // Expand and roll irregular solid lobes behind the translucent flame.
+    void RollCore()
+    {
+        float t = age/coreLife;
+        if(t>=1) { core.GameObject.Destroy(); core=null; return; }
+        float grow = .08f+.92f*(1-MathF.Exp(-7*t));
+        float cool = (1-t)*(1-t);
+        float extent = size*grow;
+        int i=0;
+        foreach(var p in core.Particles)
+        {
+            float a = i*2.399963f;
+            float h = (i%4)*.24f;
+            float r = extent*(.56f-h*.49f)*(incendiary?1.9f:1f);
+            float z = extent*(.12f+h*.73f+t*.32f-(airborne?.33f:0));
+            p.Position = WorldPosition+new Vector3(MathF.Cos(a)*r,MathF.Sin(a)*r,z);
+            p.Angles = new Angles(85*t+i*61,a*57,110*t);
+            p.Size = Vector3.One*(extent*(.33f+.07f*(i%3))*(1-t*t));
+            p.Color = new Color(5f*cool,1.9f*cool*cool,.68f*cool*cool*cool);
+            i++;
+        }
     }
 
     void EmitColumns(int end)
@@ -777,6 +900,7 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
         renderer.Sprite = GetSprite(texture);
         renderer.Additive = glow;
         renderer.Lighting = false;
+        renderer.DepthFeather = Math.Clamp(size*.38f,8f,3200f);
         renderer.FogStrength = 0.18f;
         return fx;
     }
@@ -840,8 +964,8 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
             default:
                 if (layer >= 10)
                 {
-                    point.r = size*(.35f+r);
-                    point.h = .59f+1.55f*h;
+                    point.r = size*(.28f+r);
+                    point.h = .29f+1.15f*h;
                     point.bias = size*(h-.5f)*2f*((layer-9)*.22f);
                 }
                 break;
@@ -956,6 +1080,7 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
                 }
                 phase++;
             }
+            if (core.IsValid()) RollCore();
             Animate();
         }
     }
@@ -1097,8 +1222,8 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
                     float travel = 1-MathF.Exp(-seconds*4.2f);
                     radius = travel*part;
                     height = .23f*seconds*seconds;
-                    width = s*(.095f+.21f*(1-part)+.16f*seconds);
-                    alpha = .94f*travel*(1-seconds/2.1f);
+                    width = s*(.21f+.26f*(1-part)+.2f*seconds);
+                    alpha = (.86f-.46f*part)*travel*(1-seconds/2.1f);
                     color = new Color(.27f+hot*.8f,.218f+hot*.23f,.16f+hot*.04f);
                     varyColor = true;
                     break;
@@ -1205,8 +1330,8 @@ public sealed class AWFalloutSystem : Component
         {
             Center = center;
             Start = start;
-            float range = Math.Clamp(radius*.56f,4500f,48000f);
-            float core = radioactive ? Math.Clamp(range*.08f,700f,2400f) : 0f;
+            float range = MathF.Min(radius*.56f,48000f);
+            float core = radioactive ? MathF.Min(range*.6f,Math.Clamp(range*.08f,700f,2400f)) : 0f;
             RangeSquared = range*range;
             CoreSquared = core*core;
         }

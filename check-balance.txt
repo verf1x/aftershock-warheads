@@ -1,0 +1,33 @@
+// Run on a disposable Flatgrass map. Check actual component values after OnStart.
+var entities=ResourceLibrary.GetAll<ScriptedEntity>().Where(x=>x.Category?.Contains("Aftershock Warheads")==true).ToArray();
+var objects=new Dictionary<string,GameObject>();
+var stats=new Dictionary<string,(float radius,float damage,float push)>();
+var errors=new List<string>();
+try {
+    foreach(var item in entities){
+        string id=item.ResourcePath.Split("aw_").Last().Split(".").First();
+        var go=GameObject.Clone(item.Prefab,new CloneConfig {Transform=new Transform(new Vector3(9000+objects.Count%10*550,objects.Count/10*550,3500),Rotation.Identity)});
+        objects.Add(id,go);
+        go.NetworkSpawn();
+    }
+    await Task.Delay(180);
+    foreach(var (id,go) in objects){
+        var c=go.GetComponents<Component>().First(x=>x.GetType().Name=="ArcadeCharge");
+        float Read(string name)=>(float)c.GetType().GetProperty(name).GetValue(c);
+        stats[id]=(Read("Radius"),Read("Power"),Read("Push"));
+        if(Math.Abs(Read("WaveKick")-Read("Push")*135)>0.01f) errors.Add(id+" missing profile");
+        if(id=="dirtybomb" && (string)c.GetType().GetProperty("Mode").GetValue(c)!="radiological") errors.Add(id);
+    }
+    foreach(string row in new[]{"fab50 fab100 fab250 fab500 fab5000","gp100 mk82 mk83 mk84","m64 m65 m118","no25 no50 no80","aim sparrow sm2 harpoon tomahawk","tallboy grandslam t12","blu82 moab foab","w48 m388 falcon littleboy fatman_norm b61 mk5 w88 castle tsar"}){
+        var ids=row.Split(' ');
+        for(int i=1;i<ids.Length;i++){
+            var a=stats[ids[i-1]];var b=stats[ids[i]];
+            if(a.radius>=b.radius||a.damage>=b.damage||a.push>=b.push) errors.Add(row);
+        }
+    }
+    foreach(var pair in new[]{"mk82 gp1000lb","mk83 jdam","fatman fatman_norm","mk5 mk5_dirt","littleboy littleboy_fizzle"}){
+        var ids=pair.Split(' ');
+        if(stats[ids[0]]!=stats[ids[1]]) errors.Add(pair);
+    }
+    return new{count=stats.Count,errors,examples=new[]{"fab50","fab100","sm2","mk82","mk83","mk84","fatman_norm","tsar"}.Select(id=>id+" "+stats[id]).ToArray()};
+} finally {foreach(var go in objects.Values)if(go.IsValid())go.Destroy();}

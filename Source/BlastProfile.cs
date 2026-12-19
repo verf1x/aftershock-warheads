@@ -1,78 +1,78 @@
-public sealed class AWBlastProfile { public float Radius; public float Damage; public float Push; public bool Unweld; public AWBlastProfile(float Radius, float Damage, float Push, bool Unweld){this.Radius=Radius;this.Damage=Damage;this.Push=Push;this.Unweld=Unweld;}
-    internal static readonly Dictionary<string, AWBlastProfile> All = new(StringComparer.OrdinalIgnoreCase)
+// Sandbox units. Share one profile across variants carrying the same charge.
+// Radius, damage and prop impulse rise together within each family.
+public sealed class AWBlastProfile
+{
+    public float Radius, Damage, Push;
+    public bool Unweld;
+
+    public AWBlastProfile(float radius, float damage, float push)
     {
-        ["aw_agm62"] = new(2250f, 19000f, 1.779f, true),
-        ["aw_agm62nuke"] = new(20500f, 375000f, 3.278f, true),
-        ["aw_aim"] = new(600f, 1652f, 1.204f, true),
-        ["aw_balls"] = new(900f, 0f, 0f, true),
-        ["aw_b61"] = new(16500f, 275000f, 3.026f, true),
-        ["aw_barrel"] = new(100f, 150f, 0.999f, true),
-        ["aw_blockbuster"] = new(3250f, 20000f, 1.761f, true),
-        ["aw_blu82"] = new(7000f, 30000f, 2.218f, true),
-        ["aw_bolt"] = new(2850f, 6000f, 1.881f, true),
-        ["aw_c4"] = new(900f, 150f, 1.342f, true),
-        ["aw_castle"] = new(95000f, 26500000f, 5f, true),
-        ["aw_cbu"] = new(100f, 200f, 0.801f, true),
-        ["aw_dirtybomb"] = new(7500f, 23000f, 2.451f, true),
-        ["aw_fab100"] = new(40f, 1360f, 0.935f, true),
-        ["aw_fab50"] = new(100f, 120f, 1.137f, true),
-        ["aw_fab250"] = new(1400f, 3000f, 1.607f, true),
-        ["aw_fab500"] = new(2850f, 6000f, 1.881f, true),
-        ["aw_fab5000"] = new(8850f, 16000f, 2.579f, true),
-        ["aw_fae"] = new(2500f, 16000f, 1.641f, true),
-        ["aw_falcon"] = new(14500f, 265024f, 2.94f, true),
-        ["aw_fart"] = new(900f, 150000f, 1.342f, true),
-        ["aw_fatman"] = new(14500f, 270000f, 3.031f, true),
-        ["aw_fatman_norm"] = new(65000f, 23500000f, 5f, true),
-        ["aw_foab"] = new(13550f, 145000f, 2.962f, true),
-        ["aw_gadget"] = new(45000f, 23500000f, 4.781f, true),
-        ["aw_gas_canister"] = new(600f, 100f, 1.247f, true),
-        ["aw_gbu28"] = new(2050f, 13000f, 1.742f, true),
-        ["aw_gp100"] = new(1500f, 2420f, 1.491f, true),
-        ["aw_gp1000lb"] = new(5000f, 23000f, 1.996f, true),
-        ["aw_grandslam"] = new(8800f, 130000f, 2.574f, true),
-        ["aw_harpoon"] = new(2800f, 26524f, 1.691f, true),
-        ["aw_hvar"] = new(1200f, 2652f, 1.378f, true),
-        ["aw_jdam"] = new(3200f, 16000f, 1.936f, true),
-        ["aw_littleboy"] = new(45000f, 23500000f, 4.781f, true),
-        ["aw_littleboy_fizzle"] = new(13900f, 265000f, 2.987f, true),
-        ["aw_m118"] = new(2500f, 12500f, 1.823f, true),
-        ["aw_m388"] = new(11500f, 150000f, 2.848f, true),
-        ["aw_m390"] = new(2500f, 0f, 0f, true),
-        ["aw_m61"] = new(400f, 135f, 0.988f, false),
-        ["aw_m64"] = new(1400f, 3000f, 1.607f, true),
-        ["aw_m65"] = new(2550f, 6000f, 1.831f, true),
-        ["aw_mark77"] = new(2500f, 16000f, 1.641f, true),
-        ["aw_mk5"] = new(65000f, 23500000f, 5f, true),
-        ["aw_mk5_dirt"] = new(20500f, 270000f, 3.421f, true),
-        ["aw_mk82"] = new(2050f, 13000f, 1.742f, true),
-        ["aw_mk83"] = new(3200f, 17000f, 1.936f, true),
-        ["aw_mk84"] = new(5000f, 18000f, 2.178f, true),
-        ["aw_moab"] = new(10650f, 135000f, 2.779f, true),
-        ["aw_mop"] = new(8000f, 360000f, 2.499f, true),
-        ["aw_no25"] = new(1400f, 3000f, 1.607f, true),
-        ["aw_no50"] = new(2850f, 6000f, 1.881f, true),
-        ["aw_no80"] = new(5000f, 18000f, 2.178f, true),
-        ["aw_r17"] = new(4800f, 45000f, 2.154f, true),
-        ["aw_rds1"] = new(20000f, 5000000f, 3.391f, true),
-        ["aw_sc1800"] = new(3000f, 17500f, 1.853f, true),
-        ["aw_shell_he"] = new(200f, 1200f, 1.07f, true),
-        ["aw_shell_in"] = new(200f, 1300f, 1.07f, true),
-        ["aw_shell_mustard"] = new(200f, 300f, 1.07f, true),
-        ["aw_sm2"] = new(21500f, 265024f, 3.389f, true),
-        ["aw_sparrow"] = new(2800f, 22000f, 1.691f, true),
-        ["aw_t12"] = new(6800f, 260000f, 2.38f, true),
-        ["aw_taepodong"] = new(8800f, 145000f, 2.574f, true),
-        ["aw_tallboy"] = new(5800f, 125000f, 2.272f, true),
-        ["aw_thin_man"] = new(12500f, 270000f, 2.883f, true),
-        ["aw_tannerite"] = new(900f, 150f, 1.342f, true),
-        ["aw_tnt"] = new(300f, 150f, 1.124f, true),
-        ["aw_tim"] = new(1400f, 26524f, 1.425f, true),
-        ["aw_trash"] = new(900f, 0f, 0f, true),
-        ["aw_tomahawk"] = new(2800f, 26524f, 1.691f, true),
-        ["aw_tsar"] = new(115000f, 26500000f, 5f, true),
-        ["aw_type4"] = new(600f, 1652f, 1.204f, true),
-        ["aw_w88"] = new(70000f, 23500000f, 5f, true),
-        ["aw_w48"] = new(13700f, 268000f, 2.973f, true),
-    };
+        Radius = radius;
+        Damage = damage;
+        Push = push;
+        Unweld = push >= .85f;
+    }
+
+    internal static readonly Dictionary<string, AWBlastProfile> All = Build();
+
+    static void Group(Dictionary<string, AWBlastProfile> table, float radius, float damage, float push, string ids)
+    {
+        var profile = new AWBlastProfile(radius, damage, push);
+        foreach (var id in ids.Split(' ')) table.Add("aw_"+id, profile);
+    }
+
+    static Dictionary<string, AWBlastProfile> Build()
+    {
+        var t = new Dictionary<string, AWBlastProfile>(StringComparer.OrdinalIgnoreCase);
+        // Props, training rounds and special payloads. Cluster sub-blasts are separate.
+        Group(t, 90, 0, 0, "m390 balls trash");
+        Group(t, 150, 15, .08f, "fart");
+        Group(t, 220, 65, .18f, "shell_mustard");
+        Group(t, 250, 105, .38f, "gas_canister");
+        Group(t, 290, 135, .48f, "m61");
+        Group(t, 320, 155, .55f, "barrel");
+        Group(t, 350, 190, .60f, "tannerite");
+        Group(t, 380, 240, .65f, "tnt");
+        Group(t, 420, 290, .70f, "shell_in");
+        Group(t, 460, 360, .75f, "cbu");
+        Group(t, 510, 470, .81f, "c4");
+        Group(t, 560, 610, .86f, "dirtybomb");
+        Group(t, 640, 850, .95f, "shell_he type4");
+        Group(t, 760, 1100, 1.04f, "aim hvar");
+        Group(t, 890, 1450, 1.12f, "fab50");
+        Group(t, 1050, 1950, 1.21f, "sparrow");
+        Group(t, 1200, 2600, 1.31f, "tim fab100 gp100");
+        Group(t, 1420, 3400, 1.42f, "sm2");
+        // Fire bombs trade pressure for a broad, long-lived flame.
+        Group(t, 1550, 2200, 1.05f, "fae mark77");
+
+        // General purpose, guided and penetrating bombs.
+        Group(t, 2050, 6200, 1.68f, "fab250 no25 m64 mk82 gp1000lb harpoon");
+        Group(t, 2500, 8800, 1.84f, "agm62 bolt");
+        Group(t, 3100, 12500, 2.01f, "fab500 no50 m65 mk83 jdam tomahawk gbu28");
+        Group(t, 3750, 17000, 2.17f, "no80 r17 taepodong");
+        Group(t, 4500, 23000, 2.34f, "mk84 m118");
+        Group(t, 5100, 29500, 2.48f, "blockbuster");
+        Group(t, 5900, 40000, 2.63f, "sc1800");
+        Group(t, 6900, 56000, 2.82f, "tallboy mop");
+        Group(t, 7700, 69000, 2.95f, "fab5000");
+        Group(t, 8500, 85000, 3.08f, "grandslam");
+        Group(t, 9300, 102000, 3.19f, "blu82 t12");
+        Group(t, 10650, 135000, 3.32f, "moab");
+        Group(t, 12200, 165000, 3.45f, "foab");
+
+        // Compressed game scale. Salted variants retain the parent blast.
+        Group(t, 13200, 200000, 3.55f, "w48");
+        Group(t, 14500, 270000, 3.66f, "m388");
+        Group(t, 21500, 570000, 3.82f, "falcon");
+        Group(t, 32000, 1700000, 4.00f, "thin_man");
+        Group(t, 46000, 7000000, 4.24f, "littleboy littleboy_fizzle");
+        Group(t, 58000, 10500000, 4.45f, "gadget fatman fatman_norm rds1");
+        Group(t, 66000, 13200000, 4.60f, "b61");
+        Group(t, 73000, 15500000, 4.74f, "mk5 mk5_dirt agm62nuke");
+        Group(t, 82000, 19000000, 4.93f, "w88");
+        Group(t, 99500, 24500000, 5.20f, "castle");
+        Group(t, 115000, 28500000, 5.50f, "tsar");
+        return t;
+    }
 }

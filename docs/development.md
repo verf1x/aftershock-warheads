@@ -1,6 +1,18 @@
 ## Development
 
-The game loads the single script in Assets/entity. Edit `Source/*.cs` and run `node build-addon.cjs` to rebuild it. The model and sound generators use Node and ffmpeg on the developer machine. Run `node models.cjs` for the meshes and shared material and `node sounds.cjs` for the launch and rumble tracks. The editor compiles the assets. The prefabs contain the flight and wave parameters, recorded in profiles.json. The preview and world models use the same VMDL files.
+The game loads the single script in Assets/entity. Edit `Source/*.cs` and run `node build-addon.cjs` to rebuild it. The model and sound generators use Node and ffmpeg on the developer machine. Run `node models.cjs` for the airframes, `node blast-meshes.cjs` for the fire and debris meshes and `node sounds.cjs` for the launch and rumble tracks. The editor compiles the assets.
+
+## Blast balance
+
+`Source/BlastProfile.cs` sets radius, damage and push at spawn. The old prefab values are defaults. Run `check-balance.txt` to check loaded profiles, family ordering and paired variants. The build rejects missing or duplicate entries.
+
+The numbers are gameplay settings. We group variants by payload and compress the scale to fit Sandbox maps. Variable yields, prototypes and fictional variants use one fixed preset each. The salted versions share their parent’s initial blast. The radiological device uses a small conventional blast with local contamination. The M390 produces a smoke marker.
+
+The [USAF JDAM fact sheet](https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104572/joint-direct-attack-munition-gbu-313238/) and [BOLT-117 museum entry](https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196016/texas-instruments-bolt-117-laser-guided-bomb/) describe the bombs under the guidance kits. The [IAEA overview](https://www-pub.iaea.org/MTCD/Publications/PDF/EPR-Medical_T_2011/PDF/FrequentlyAskedQuestionsFAQs.pdf#page=3) explains the distinction between radiological and nuclear events.
+
+The fireball and flying fragments use mesh particles. Smoke and dust use sprites. Shards are visual only. Under load the game reduces the number of meshes, skips fragment collisions after two concurrent waves and skips extra meshes after twelve.
+
+## Tests
 
 The `check-*.txt` files contain individual sbox-cli run_csharp tests. Use a disposable Sandbox play session. The tests spawn objects and trigger explosions. The flight test launches all 11 rockets horizontally. Compare the signed forward speed in game units per second to flight-gmod.txt. Its columns are entity, game time since activation, forward speed, displacement and vertical speed. The GMod baseline used gm_flatgrass with the installed GWarheads archive mounted in isolation and the original rocket scripts. Timing varies by physics tick.
 

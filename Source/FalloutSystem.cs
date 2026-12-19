@@ -12,8 +12,8 @@ public sealed class AWFalloutSystem : Component
         {
             Center = center;
             Start = start;
-            float range = Math.Clamp(radius*.56f,4500f,48000f);
-            float core = radioactive ? Math.Clamp(range*.08f,700f,2400f) : 0f;
+            float range = MathF.Min(radius*.56f,48000f);
+            float core = radioactive ? MathF.Min(range*.6f,Math.Clamp(range*.08f,700f,2400f)) : 0f;
             RangeSquared = range*range;
             CoreSquared = core*core;
         }

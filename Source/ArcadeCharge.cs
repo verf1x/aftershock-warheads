@@ -45,23 +45,32 @@ public sealed class ArcadeCharge : Component, Component.IPressable
         var key = GameObject.PrefabInstanceSource ?? GameObject.Name;
         if ( key.StartsWith("entity/") ) key = key.Substring(7);
         if ( key.EndsWith(".prefab") ) key = key.Substring(0,key.Length-7);
+        var prop = GetComponent<Prop>();
+        var model = prop.Model;
+        // Saved or duplicated objects can lose the prefab path.
+        const string folder = "entity/airframes/";
+        if (model.IsValid() && model.Name.StartsWith(folder) && model.Name.EndsWith(".vmdl"))
+            key = "aw_" + model.Name.Substring(folder.Length,model.Name.Length-folder.Length-5);
         if ( AWBlastProfile.All.TryGetValue(key, out var profile) )
         {
             Radius = profile.Radius;
             Power = profile.Damage;
             Push = profile.Push;
             unweld = profile.Unweld;
+            if (key == "aw_dirtybomb") Mode = "radiological";
+            WaveStep = 1000f;
+            WaveKick = Push * 135f;
+            Shock = Math.Clamp(Radius/3400f, .12f, 9f);
         }
         Pulses = Mode == "cluster" ? 16 : Mode == "sparks" ? 4 : 1;
-        if (Mode == "wave" || Mode == "fallout" || Radius >= 14000) AWBlastWave.Prepare();
+        if (Push>0 && Mode!="cloud") AWBlastWave.PrepareMeshes();
+        if (Mode == "wave" || Mode == "fallout") AWBlastWave.Prepare();
         if (Rocket)
         {
             hints = Scene.GetAllComponents<AWRocketHints>().FirstOrDefault()
                 ?? new GameObject(true,"AW input").AddComponent<AWRocketHints>();
             hints.Rockets++;
         }
-        var prop = GetComponent<Prop>();
-        var model = prop.Model;
         if(Rocket && model.IsValid())
         {
             nose = MathF.Max(1f, model.Bounds.Maxs.x);
@@ -258,6 +267,11 @@ public sealed class ArcadeCharge : Component, Component.IPressable
     void Pulse()
     {
         var pos = center;
+        if (Mode == "practice" || Mode == "sparks")
+        {
+            AWBlastWave.Marker(pos, Mode == "practice");
+            return;
+        }
         if ( index > 0 )
         {
             float angle = index * 2.4f;

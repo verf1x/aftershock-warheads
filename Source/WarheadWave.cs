@@ -43,6 +43,13 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
     readonly List<AWCloudPuff>[] bands = new List<AWCloudPuff>[15];
     static readonly Dictionary<string, Sprite> sprites = new();
     static readonly SoundFile[] sounds = new SoundFile[4];
+    static readonly Model[] meshes = new Model[2];
+
+    internal static void PrepareMeshes()
+    {
+        if (!meshes[0].IsValid()) meshes[0] = Model.Load("entity/airframes/aw_shard.vmdl");
+        if (!meshes[1].IsValid()) meshes[1] = Model.Load("entity/airframes/aw_billow.vmdl");
+    }
 
     internal static SoundFile SoundAt(int i)
     {
@@ -81,21 +88,41 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
         wave.Init(source, unweld);
     }
 
+    // Training and novelty rounds should never spawn Sandbox radius damage.
+    public static void Marker(Vector3 pos, bool practice)
+    {
+        var go = new GameObject(true,"AW marker");
+        go.WorldPosition = pos;
+        var wave = go.AddComponent<AWBlastWave>();
+        wave.duration = 1.4f;
+        var fx = wave.Layer(practice?"plume0":"glow_simple_01",!practice);
+        fx.Lifetime = 1.1f;
+        for(int i=0;i<14;i++)
+        {
+            var p=fx.Emit(pos);
+            if(p is null) break;
+            p.Size = Vector3.One*(practice?32f:6f);
+            p.Velocity = new Vector3(MathF.Cos(i*2.4f),MathF.Sin(i*2.4f),Game.Random.Float(.3f,1.8f))*(practice?42:145);
+            p.Color = practice ? new Color(.8f,.8f,.78f) : new Color(4,1.2f,.2f);
+        }
+    }
+
     void Init(ArcadeCharge source, bool unweld)
     {
         reach = source.Radius;
         energy = source.Push;
         release = unweld;
         salted = source.Mode == "fallout";
-        mushroom = source.Mode == "wave" || salted || reach >= 14000;
+        mushroom = source.Mode == "wave" || salted;
         ground = source.Mode == "quake" || source.Mode == "pressure";
         incendiary = source.Mode == "fire";
         gas = source.Mode == "cloud";
         step = MathF.Max(source.WaveStep,1000f);
-        impulse = MathF.Max(155f,source.WaveKick);
+        impulse = source.WaveKick;
         shock = source.Shock;
         speed = step*10f;
-        size = Math.Clamp(MathF.Pow(reach,0.74f)*(mushroom?2.36f:ground?3.9f:3.22f),90f,10700f);
+        size = mushroom ? 3100f + (reach-13200f)*.096f : MathF.Pow(reach,.74f)*2.85f;
+        size = Math.Clamp(size,65f,13200f);
         duration = mushroom ? 30f : (incendiary || gas ? 8f : ground ? 8f : 5f);
         if (Networking.IsHost && energy>0)
         {
@@ -117,7 +144,7 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
             .WithoutTags("trigger").IgnoreGameObjectHierarchy(source.GameObject).Run();
         airborne=!down.Hit;
         floorZ=down.Hit ? down.EndPosition.z-WorldPosition.z : 0;
-        if(mushroom) AWFalloutSystem.Get(Scene)?.Add(WorldPosition,reach,source.Mode == "wave" || salted);
+        if(mushroom || source.Mode == "radiological") AWFalloutSystem.Get(Scene)?.Add(WorldPosition,reach,true);
         flash = GameObject.AddComponent<PointLight>();
         flash.Shadows = false;
         flash.Radius = MathF.Min(15000f, size*3.2f);
@@ -128,8 +155,10 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
         burst = Layer("flash01",true);
         if(!gas && energy>0) embers=Layer("glow_simple_01",true);
         // Keep overlapping explosions within the particle budget.
-        int divisor = Math.Clamp(Scene.GetAllComponents<AWBlastWave>().Count()/3,1,6);
-        total = (mushroom?52:ground?38:26)/divisor;
+        int active = Scene.GetAllComponents<AWBlastWave>().Count();
+        int divisor = Math.Clamp(active/3,1,6);
+        total = Math.Max(3,(mushroom?52:ground?38:Math.Clamp((int)(reach/130)+9,9,32))/divisor);
+        if(!gas && energy>0) EmitMeshes(active);
         if (mushroom)
         {
             // The light and shock wave start immediately. Build the plume over
@@ -138,6 +167,86 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
         }
         EmitColumns(total);
         Animate();
+    }
+
+    ParticleEffect core;
+    float coreLife;
+
+    ParticleEffect Models(string name, int count, float life)
+    {
+        var model = meshes[name == "shard" ? 0 : 1];
+        if (!model.IsValid() || model.IsError) return null;
+        var child = new GameObject(true,"AW "+name);
+        child.Parent = GameObject;
+        child.LocalPosition = Vector3.Zero;
+        var fx = child.AddComponent<ParticleEffect>();
+        fx.Lifetime = life;
+        fx.MaxParticles = count;
+        var renderer = child.AddComponent<ParticleModelRenderer>();
+        renderer.CastShadows = false;
+        renderer.Choices = new List<ParticleModelRenderer.ModelEntry> { new ParticleModelRenderer.ModelEntry { Model = model } };
+        return fx;
+    }
+
+    // Native model particles have no network objects or damage callbacks.
+    void EmitMeshes(int active)
+    {
+        if (active > 12) return;
+        int divisor = Math.Clamp(active,1,6);
+        int pieces = Math.Max(5,Math.Clamp((int)(energy*17),9,64)/divisor);
+        var shards = Models("shard",pieces,2.4f);
+        if (shards.IsValid())
+        {
+            shards.Force = true;
+            shards.ForceDirection = Vector3.Down;
+            shards.ForceScale = 950f;
+            shards.AngularVelocity = new Vector3(380,225,120);
+            shards.Collision = active <= 2;
+            shards.Bounce = .28f;
+            shards.Friction = .55f;
+            shards.PushStrength = 0;
+            float velocity = Math.Clamp(size*2.7f,360f,5300f);
+            for (int i=0;i<pieces;i++)
+            {
+                float a=i*2.399963f;
+                var dir = new Vector3(MathF.Cos(a),MathF.Sin(a),Game.Random.Float(airborne?-.9f:.15f,1.35f)).Normal;
+                var p = shards.Emit(WorldPosition+dir*6);
+                if (p is null) break;
+                p.Velocity = dir*(velocity*Game.Random.Float(.48f,1.15f));
+                p.Angles = new Angles(a*60, i*37, i*81);
+                p.Size = Vector3.One*(Math.Clamp(size*.022f,3,44)*Game.Random.Float(.5f,1.65f));
+                p.Color = i%4==0 ? new Color(1,.19f,.025f) : new Color(.095f,.07f,.055f);
+            }
+        }
+        int count = Math.Max(4,(mushroom?14:10)/divisor);
+        coreLife = mushroom ? 2.45f : incendiary ? 1.65f : .84f;
+        core = Models("billow",count,coreLife+.15f);
+        if (!core.IsValid()) return;
+        for(int i=0;i<count;i++) core.Emit(WorldPosition);
+        RollCore();
+    }
+
+    // Expand and roll irregular solid lobes behind the translucent flame.
+    void RollCore()
+    {
+        float t = age/coreLife;
+        if(t>=1) { core.GameObject.Destroy(); core=null; return; }
+        float grow = .08f+.92f*(1-MathF.Exp(-7*t));
+        float cool = (1-t)*(1-t);
+        float extent = size*grow;
+        int i=0;
+        foreach(var p in core.Particles)
+        {
+            float a = i*2.399963f;
+            float h = (i%4)*.24f;
+            float r = extent*(.56f-h*.49f)*(incendiary?1.9f:1f);
+            float z = extent*(.12f+h*.73f+t*.32f-(airborne?.33f:0));
+            p.Position = WorldPosition+new Vector3(MathF.Cos(a)*r,MathF.Sin(a)*r,z);
+            p.Angles = new Angles(85*t+i*61,a*57,110*t);
+            p.Size = Vector3.One*(extent*(.33f+.07f*(i%3))*(1-t*t));
+            p.Color = new Color(5f*cool,1.9f*cool*cool,.68f*cool*cool*cool);
+            i++;
+        }
     }
 
     void EmitColumns(int end)
@@ -187,6 +296,7 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
         renderer.Sprite = GetSprite(texture);
         renderer.Additive = glow;
         renderer.Lighting = false;
+        renderer.DepthFeather = Math.Clamp(size*.38f,8f,3200f);
         renderer.FogStrength = 0.18f;
         return fx;
     }
@@ -250,8 +360,8 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
             default:
                 if (layer >= 10)
                 {
-                    point.r = size*(.35f+r);
-                    point.h = .59f+1.55f*h;
+                    point.r = size*(.28f+r);
+                    point.h = .29f+1.15f*h;
                     point.bias = size*(h-.5f)*2f*((layer-9)*.22f);
                 }
                 break;
@@ -366,6 +476,7 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
                 }
                 phase++;
             }
+            if (core.IsValid()) RollCore();
             Animate();
         }
     }
@@ -507,8 +618,8 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
                     float travel = 1-MathF.Exp(-seconds*4.2f);
                     radius = travel*part;
                     height = .23f*seconds*seconds;
-                    width = s*(.095f+.21f*(1-part)+.16f*seconds);
-                    alpha = .94f*travel*(1-seconds/2.1f);
+                    width = s*(.21f+.26f*(1-part)+.2f*seconds);
+                    alpha = (.86f-.46f*part)*travel*(1-seconds/2.1f);
                     color = new Color(.27f+hot*.8f,.218f+hot*.23f,.16f+hot*.04f);
                     varyColor = true;
                     break;
