@@ -57,6 +57,7 @@ public sealed class ArcadeCharge : Component, Component.IPressable
             Power = profile.Damage;
             Push = profile.Push;
             unweld = profile.Unweld;
+            AWBlastWave.PrepareSmoke();
             if (key == "aw_dirtybomb") Mode = "radiological";
             WaveStep = 1000f;
             WaveKick = Push * 135f;
@@ -699,6 +700,8 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
         go.WorldPosition = pos;
         var wave = go.AddComponent<AWBlastWave>();
         wave.duration = 1.4f;
+        wave.size = practice ? 55f : 24f;
+        wave.StartSmoke(5);
         var fx = wave.Layer(practice?"plume0":"glow_simple_01",!practice);
         fx.Lifetime = 1.1f;
         for(int i=0;i<14;i++)
@@ -760,6 +763,7 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
         if(!gas && energy>0) embers=Layer("glow_simple_01",true);
         // Keep overlapping explosions within the particle budget.
         int active = Scene.GetAllComponents<AWBlastWave>().Count();
+        StartSmoke(mushroom ? 0 : gas ? 4 : incendiary ? 3 : ground ? 2 : 1);
         int divisor = Math.Clamp(active/3,1,6);
         total = Math.Max(3,(mushroom?52:ground?38:Math.Clamp((int)(reach/130)+9,9,32))/divisor);
         if(!gas && energy>0) EmitMeshes(active);
@@ -822,6 +826,7 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
                 p.Color = i%4==0 ? new Color(1,.19f,.025f) : new Color(.095f,.07f,.055f);
             }
         }
+        if (smokeVolume.IsValid()) return;
         int count = Math.Max(4,(mushroom?14:10)/divisor);
         coreLife = mushroom ? 2.45f : incendiary ? 1.65f : .84f;
         core = Models("billow",count,coreLife+.15f);
@@ -851,6 +856,51 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
             p.Color = new Color(5f*cool,1.9f*cool*cool,.68f*cool*cool*cool);
             i++;
         }
+    }
+
+    // Load the density lookup when placing a charge, before the flash.
+    static readonly Material[] smokeMaterials = new Material[1];
+    internal static Material PrepareSmoke()
+    {
+        const string path = "entity/airframes/aw_wind.vmat";
+        if (!smokeMaterials[0].IsValid() || smokeMaterials[0].IsError || smokeMaterials[0].Name != path)
+            smokeMaterials[0] = Material.Load(path);
+        return smokeMaterials[0];
+    }
+
+    ModelRenderer smokeVolume;
+    int smokeKind;
+    Vector3 SmokeScale()
+    {
+        // The shader reads the size, normalized age and shape from this box.
+        return new Vector3(1,1+.5f*Math.Clamp(age/duration,0,1),1+.1f*smokeKind)*(size*.16f);
+    }
+
+    float Downwind(float phase)
+    {
+        // Keep the initial flash centered. Rising smoke continues to drift
+        // even after the shock front has passed.
+        return size*phase*(.48f+phase*(mushroom ? 1.7f : 2.15f));
+    }
+
+    void StartSmoke(int kind)
+    {
+        // Keep sprite layers as a fallback for overlapping salvos.
+        int volumes = 0;
+        foreach (var other in Scene.GetAllComponents<AWBlastWave>())
+            if (other.smokeVolume.IsValid() && ++volumes >= 4) return;
+        var mat = PrepareSmoke();
+        var box = Model.Load("models/dev/box.vmdl");
+        if (!mat.IsValid() || mat.IsError || !box.IsValid() || box.IsError) return;
+        smokeKind = kind;
+        var go = new GameObject(true,"AW smoke volume");
+        go.Parent = GameObject;
+        go.LocalPosition = Vector3.Up*(size*2);
+        go.LocalScale = SmokeScale();
+        smokeVolume = go.AddComponent<ModelRenderer>();
+        smokeVolume.RenderType = ModelRenderer.ShadowRenderType.Off;
+        smokeVolume.MaterialOverride = mat;
+        smokeVolume.Model = box;
     }
 
     void EmitColumns(int end)
@@ -1055,6 +1105,11 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
     {
         age+=Time.Delta;
         if(age>=duration && next>=targets.Count) { GameObject.Destroy(); return; }
+        if (smokeVolume.IsValid())
+        {
+            smokeVolume.GameObject.LocalScale = SmokeScale();
+            smokeVolume.GameObject.LocalPosition = new Vector3(Downwind(age/duration),0,size*2);
+        }
         if(flash.IsValid())
         {
             if(!arrived && energy>0 && Scene.Camera.IsValid()) Feedback(Scene.Camera);
@@ -1130,6 +1185,7 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
 
         float front = seconds * speed;
         float drift = s * t;
+        float travelX = Downwind(t);
         float floor = floorZ;
         bool inAir = airborne;
         for (int layer = 0; layer < bands.Length; layer++)
@@ -1158,9 +1214,9 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
             switch (layer)
             {
                 case 0: // ground dust
-                    radius = MathF.Min(front, s * (ground ? 4 : 2.6f));
-                    height = s * expand;
-                    width = s * (.08f + .61f*expand + .64f*rise);
+                    radius = MathF.Min(front, s * (ground ? 3.4f : 2.15f)) + s*t*3.6f;
+                    height = s * (expand+2*t);
+                    width = s * (.08f + .61f*expand + .64f*rise + .58f*t);
                     alpha = .71f * (1 - 2*t) * .92f;
                     break;
                 case 1: // incandescent core
@@ -1219,7 +1275,7 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
                     break;
                 default: // ejecta
                     float part = (layer-9)*.2f;
-                    float travel = 1-MathF.Exp(-seconds*4.2f);
+                    float travel = 1-MathF.Exp(-seconds*4.2f)+seconds*.35f;
                     radius = travel*part;
                     height = .23f*seconds*seconds;
                     width = s*(.21f+.26f*(1-part)+.2f*seconds);
@@ -1290,7 +1346,14 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
                 if (surface) z += floor+w*point.bias;
                 float a = point.a;
                 float theta = a+t*point.spin;
-                var position = origin + new Vector3(MathF.Cos(theta)*rad + (cap ? drift*1.12f : drift*point.wind), MathF.Sin(theta)*rad, z);
+                float advect = drift*point.wind;
+                if(cap || layer==2 || layer==0 || layer>=10)
+                {
+                    float lift = Math.Clamp(z/(s*(nuclear?3.2f:1.4f)),0,1);
+                    advect = travelX*(.48f+point.wind+lift*.83f);
+                    rad *= 1+t*(.24f+.42f*point.wind);
+                }
+                var position = origin + new Vector3(MathF.Cos(theta)*rad + advect, MathF.Sin(theta)*rad, z);
                 if (stepSize > 1)
                 {
                     float dt = seconds-point.lastTime;
@@ -1309,7 +1372,8 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
                 p.Position = position;
                 p.Size = new Vector3(w,w,w);
                 if (varyColor && layer != 2 && layer != 3) p.Color = color;
-                p.Alpha = alpha;
+                p.Alpha = smokeVolume.IsValid() && (layer==3 || layer==6 || layer==2)
+                    ? alpha*(mushroom ? .085f : .28f) : alpha;
                 p.Angles = new Angles(0,0,roll ? point.tilt+MathF.Sin(seconds*.6f+a)*13 : a*57.3f+seconds*point.turn);
             }
         }

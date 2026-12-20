@@ -1,0 +1,34 @@
+// Run in a disposable Sandbox session. Keep the actual fuse and effects,
+// and limit the damage so the checks stay independent.
+var scene = Game.ActiveScene;
+var items = ResourceLibrary.GetAll<ScriptedEntity>().Where(x=>x.Category?.Contains("Aftershock Warheads")==true).ToArray();
+var bad = new List<string>();
+int loaded=0;
+void ClearEffects()
+{
+    foreach (var fx in scene.GetAllComponents<Component>().Where(x=>x.GetType().Name is "AWBlastWave" or "AWFalloutSystem").ToArray())
+        fx.GameObject.Destroy();
+}
+foreach(var item in items)
+{
+    var go = GameObject.Clone(item.Prefab,new CloneConfig {Transform=new Transform(new Vector3(8200,0,350),Rotation.Identity)});
+    go.NetworkSpawn();
+    try
+    {
+        await Task.Delay(60);
+        var c=go.GetComponents<Component>().First(x=>x.GetType().Name=="ArcadeCharge");
+        go.GetComponent<Rigidbody>().MotionEnabled=false;
+        var type=c.GetType();
+        type.GetProperty("Power").SetValue(c,1f);
+        type.GetMethod("Remote").Invoke(c,new object[]{null,0f});
+        await Task.Delay(95);
+        var volumes=scene.GetAllComponents<ModelRenderer>().Where(x=>x.GameObject.Name=="AW smoke volume").ToArray();
+        if(volumes.Any(v=>v.Model.IsValid()&&!v.Model.IsError&&v.MaterialOverride.IsValid()&&!v.MaterialOverride.IsError&&
+            v.MaterialOverride.Name=="entity/airframes/aw_wind.vmat"&&v.WorldScale.x>0&&v.WorldScale.y>v.WorldScale.x&&
+            v.GameObject.LocalPosition.x>0)) loaded++;
+        else bad.Add(item.Title);
+    }
+    finally { if(go.IsValid())go.Destroy(); ClearEffects(); }
+}
+await Task.Delay(100);
+return new{count=items.Length,loaded,bad,remaining=scene.GetAllComponents<ModelRenderer>().Count(r=>r.GameObject.Name=="AW smoke volume")};

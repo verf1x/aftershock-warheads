@@ -10,7 +10,13 @@ The numbers are gameplay settings. We group variants by payload and compress the
 
 The [USAF JDAM fact sheet](https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104572/joint-direct-attack-munition-gbu-313238/) and [BOLT-117 museum entry](https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196016/texas-instruments-bolt-117-laser-guided-bomb/) describe the bombs under the guidance kits. The [IAEA overview](https://www-pub.iaea.org/MTCD/Publications/PDF/EPR-Medical_T_2011/PDF/FrequentlyAskedQuestionsFAQs.pdf#page=3) explains the distinction between radiological and nuclear events.
 
-The fireball and flying fragments use mesh particles. Smoke and dust use sprites. Shards are visual only. Under load the game reduces the number of meshes, skips fragment collisions after two concurrent waves and skips extra meshes after twelve.
+## Smoke
+
+`AWBlastWave` moves the plume along world +X. The shader moves the upper layers faster and stretches the smoke as it thins. This wind is local to the effect. It doesn't move props or change the fallout zone.
+
+Up to four plumes use ray marching at once. Extra blasts use drifting sprites until they dissipate. Dust and sparks use particles, and flying shards are cosmetic. Run `node plume-noise.cjs` to regenerate the noise texture used by `aw_wind.shader`.
+
+Run `check-smoke.txt` in a fresh test session to check that all 73 items load the material and start drifting. The test clears the effects between blasts. To check the full animation, watch an Mk 83 for five seconds and a Mark-3 for thirty seconds from a fixed camera.
 
 ## Tests
 

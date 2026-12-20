@@ -57,6 +57,7 @@ public sealed class ArcadeCharge : Component, Component.IPressable
             Power = profile.Damage;
             Push = profile.Push;
             unweld = profile.Unweld;
+            AWBlastWave.PrepareSmoke();
             if (key == "aw_dirtybomb") Mode = "radiological";
             WaveStep = 1000f;
             WaveKick = Push * 135f;

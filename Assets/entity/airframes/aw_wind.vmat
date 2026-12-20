@@ -1,0 +1,9 @@
+Layer0
+{
+ shader "entity/airframes/aw_wind.shader"
+ UseAlpha 1
+ F_TRANSLUCENT 1
+ F_RENDER_BACKFACES 1
+ BothSides 1
+ TextureColor "entity/airframes/aw_density.png"
+}
