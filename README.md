@@ -8,7 +8,7 @@
 
 <br clear="right">
 
-![Mark-3 mushroom cloud over Construct](Gallery/05-Mark-3.jpg)
+![New explosion effects on Construct](Gallery/00-New-effects.jpg)
 
 ## Play
 
@@ -22,6 +22,10 @@ Subscribe on Steam, enable **Aftershock Warheads** and start a new **Sandbox** s
 | Timed sequence | Crouch and right-click to add a second of delay before linking a charge. The display wraps back to zero after 30 seconds. |
 
 Shock waves can break welds and throw frozen props. Map geometry stays intact. Nuclear fallout lasts a minute and can kill you again if you respawn near the blast. Move away until the Geiger counter quiets down.
+
+## Screenshots
+
+![Mark-3 mushroom cloud drifting over Construct](Gallery/05-Mark-3.jpg)
 
 <p>
   <img src="Gallery/02-AIM-9.jpg" alt="AIM-9 hitting stacked crates" width="49%">
