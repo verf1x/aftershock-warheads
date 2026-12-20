@@ -1,4 +1,4 @@
-[url=https://github.com/verf1x/aftershock-warheads/releases/tag/v1.0.0]v1.0.0[/url] · [url=https://github.com/verf1x/aftershock-warheads]GitHub[/url] · [url=https://github.com/verf1x/aftershock-warheads/issues/new/choose]Report a bug[/url]
+[url=https://github.com/verf1x/sbox-aftershock-warheads/releases/tag/v1.0.0]v1.0.0[/url] · [url=https://github.com/verf1x/sbox-aftershock-warheads]GitHub[/url] · [url=https://github.com/verf1x/sbox-aftershock-warheads/issues/new/choose]Report a bug[/url]
 
 Adds 73 bombs, rockets and other explosives to Sandbox. Subscribe, enable Aftershock Warheads and start a game on your favorite map. Open [b]Q → Entities → Aftershock Warheads[/b]. All models and sounds are included. You don’t need Garry’s Mod or any other Workshop items.
 

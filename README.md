@@ -2,11 +2,11 @@
 
 # Aftershock Warheads
 
-[Latest release](https://github.com/verf1x/aftershock-warheads/releases/latest) · [Build checks](https://github.com/verf1x/aftershock-warheads/actions/workflows/release.yml)
+[Latest release](https://github.com/verf1x/sbox-aftershock-warheads/releases/latest) · [Build checks](https://github.com/verf1x/sbox-aftershock-warheads/actions/workflows/release.yml)
 
 73 bombs, rockets and other explosives for Sandbox in s&box. An unofficial remake of [Dub’s GWarheads](https://steamcommunity.com/sharedfiles/filedetails/?id=2533054539).
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857899629) · [Report a bug](https://github.com/verf1x/aftershock-warheads/issues/new?template=bug.yml) · [Development and tests](docs/development.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857899629) · [Report a bug](https://github.com/verf1x/sbox-aftershock-warheads/issues/new?template=bug.yml) · [Development and tests](docs/development.md)
 
 <br clear="right">
 
@@ -41,7 +41,7 @@ Shock waves can break welds and throw frozen props. Map geometry stays intact. N
 
 **Missing from the menu?** Try a fresh single-player game in the standard Sandbox mode with only Aftershock Warheads enabled. You can use Flatgrass for a quick test.
 
-**Bombs spawn but nothing happens?** Try dropping a Mk-82 from high up. For rockets, let go of the physics gun controls before pressing **E**. If it still fails, [open an issue](https://github.com/verf1x/aftershock-warheads/issues/new/choose) with the map, item name and what happened.
+**Bombs spawn but nothing happens?** Try dropping a Mk-82 from high up. For rockets, let go of the physics gun controls before pressing **E**. If it still fails, [open an issue](https://github.com/verf1x/sbox-aftershock-warheads/issues/new/choose) with the map, item name and what happened.
 
 ## Source and credits
 
