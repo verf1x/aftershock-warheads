@@ -25,6 +25,7 @@ public struct AWMist : ISurface
         v.Position = v.Camera + v.ObjectPosition;
     }
 
+    [Attribute("DepthChainDownsample"), Srgb(false)] Texture2D OpaqueDepth;
     [Sampler(Filter.Bilinear, Address.Wrap)] SamplerState NoiseFilter;
     [Srgb(false), Pack(TextureFormat.RGBA8888), Channel(Mask.RGB, Inputs.Color)] Texture2D Color;
 
@@ -120,7 +121,7 @@ public struct AWMist : ISurface
         float kind=round(i.Varyings.Profile.y);
         bool nuclear=kind<.5;
         float3 eye=(i.Camera-i.Varyings.Center.xyz)/s+float3(0,0,2);
-        float3 ray=normalize(i.Position-i.Camera);
+        float3 ray=normalize(i.PositionFromOrigin);
         float time=phase*(nuclear?30.0:7.0);
         float rise=1-exp(-time*.22667);
         float spread=.28*(1-exp(-time*2.7))+.72*rise;
@@ -148,10 +149,17 @@ public struct AWMist : ISurface
         float3 nearT=min(lo,hi),farT=max(lo,hi);
         float enter=max(0,max(nearT.x,max(nearT.y,nearT.z)));
         float leave=min(farT.x,min(farT.y,farT.z));
-        // The sky can report a near-plane placeholder. Opaque geometry
-        // closer than the proxy already fails the hardware depth test.
-        float sceneZ=dot(i.ScenePosition-i.Camera,ray);
-        if(sceneZ>length(i.Position-i.Camera)) leave=min(leave,sceneZ/s);
+        // Match the engine depth chain's reversed Z and viewport range.
+        // Reconstruct from the actual opaque pixel, even inside the volume.
+        float depth=OpaqueDepth.Load(int3(i.ScreenPosition.xy,0)).r;
+        if(depth>.99) depth=lerp(i.DepthRange.x,i.DepthRange.y,saturate((depth-.99)*100));
+        depth=saturate((depth-i.DepthRange.x)/(i.DepthRange.y-i.DepthRange.x));
+        if(depth>0)
+        {
+            float4 view=mul(i.ProjectionToView,float4(i.ScreenUv*float2(2,-2)+float2(-1,1),depth,1));
+            float sceneT=-view.z/(max(1e-8,view.w)*max(.001,dot(ray,i.CameraDirection)));
+            leave=min(leave,sceneT/s);
+        }
         if(leave<=enter || fade<=0) return;
 
         int steps=nuclear?88:52;

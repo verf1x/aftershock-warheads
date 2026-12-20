@@ -14,7 +14,9 @@ The [USAF JDAM fact sheet](https://www.af.mil/About-Us/Fact-Sheets/Display/Artic
 
 `AWBlastWave` moves the plume along world +X. The shader moves the upper layers faster and stretches the smoke as it thins. This wind is local to the effect. It doesn't move props or change the fallout zone.
 
-Up to four plumes use ray marching at once. Extra blasts use drifting sprites until they dissipate. Dust and sparks use particles, and flying shards are cosmetic. Run `node plume-noise.cjs` to regenerate the noise texture used by `aw_wind.shader`.
+Up to four plumes use ray marching at once. Extra blasts use drifting sprites until they dissipate. Dust and sparks use particles, and flying shards are cosmetic. Run `node plume-noise.cjs` to regenerate the noise texture used by `aw_plume.shader`.
+
+The shader reads the opaque depth buffer and stops each ray at the nearest wall or prop. To check occlusion, put a wall between the camera and a distant blast so it hides half the plume. The visible half should end at the edge of the wall. Dust that has already reached the camera side of the wall can still be visible.
 
 Run `check-smoke.txt` in a fresh test session to check that all 73 items load the material and start drifting. The test clears the effects between blasts. To check the full animation, watch an Mk 83 for five seconds and a Mark-3 for thirty seconds from a fixed camera.
 

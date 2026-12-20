@@ -24,7 +24,7 @@ foreach(var item in items)
         await Task.Delay(95);
         var volumes=scene.GetAllComponents<ModelRenderer>().Where(x=>x.GameObject.Name=="AW smoke volume").ToArray();
         if(volumes.Any(v=>v.Model.IsValid()&&!v.Model.IsError&&v.MaterialOverride.IsValid()&&!v.MaterialOverride.IsError&&
-            v.MaterialOverride.Name=="entity/airframes/aw_wind.vmat"&&v.WorldScale.x>0&&v.WorldScale.y>v.WorldScale.x&&
+            v.MaterialOverride.Name=="entity/airframes/aw_plume.vmat"&&v.WorldScale.x>0&&v.WorldScale.y>v.WorldScale.x&&
             v.GameObject.LocalPosition.x>0)) loaded++;
         else bad.Add(item.Title);
     }

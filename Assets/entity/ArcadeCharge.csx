@@ -862,7 +862,7 @@ public sealed class AWBlastWave : Component, Local.IPlayerEvents
     static readonly Material[] smokeMaterials = new Material[1];
     internal static Material PrepareSmoke()
     {
-        const string path = "entity/airframes/aw_wind.vmat";
+        const string path = "entity/airframes/aw_plume.vmat";
         if (!smokeMaterials[0].IsValid() || smokeMaterials[0].IsError || smokeMaterials[0].Name != path)
             smokeMaterials[0] = Material.Load(path);
         return smokeMaterials[0];

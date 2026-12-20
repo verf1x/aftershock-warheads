@@ -1,6 +1,6 @@
 Layer0
 {
- shader "entity/airframes/aw_wind.shader"
+ shader "entity/airframes/aw_plume.shader"
  UseAlpha 1
  F_TRANSLUCENT 1
  F_RENDER_BACKFACES 1
