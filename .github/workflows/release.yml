@@ -1,0 +1,63 @@
+name: Test and release
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Rebuild and check all 73 items
+        run: |
+          node build-addon.cjs
+          node tools/check.cjs
+          git diff --exit-code -- Assets/entity/ArcadeCharge.csx Workshop-EN.txt
+
+  release:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    concurrency: release-main
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Publish a new version once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(cat VERSION)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          latest=$(git tag -l 'v*' | grep -Ex 'v[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -1 || true)
+          if [[ -n "$latest" && "$(printf '%s\n' "$latest" "$tag" | sort -V | tail -1)" != "$tag" ]]; then
+            echo "Version went backwards from $latest to $tag"
+            exit 1
+          fi
+          if git rev-parse --verify --quiet "refs/tags/$tag"; then
+            gh release view "$tag" --json url -q .url
+            echo "$tag already exists. Skipping publication."
+            exit 0
+          fi
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" -q .sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "A newer commit is already on main."
+            exit 0
+          fi
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Aftershock Warheads $tag" --notes-file "releases/$version.md"

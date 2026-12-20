@@ -14,4 +14,11 @@ for (const [,name] of script.matchAll(/^\s*(?:(?:public|internal|private|protect
         throw Error('Use an AW prefix for shared script type: '+name);
 }
 if(/mount:\/\/|RequiredMount/.test(script))throw Error('External asset mount');
-fs.writeFileSync('Assets/entity/ArcadeCharge.csx',script);
+const version = fs.readFileSync('VERSION','utf8').trim();
+if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) throw Error('Expected MAJOR.MINOR.PATCH');
+const repo = 'https://github.com/verf1x/aftershock-warheads';
+const header = `[url=${repo}/releases/tag/v${version}]v${version}[/url] · [url=${repo}]GitHub[/url] · [url=${repo}/issues/new/choose]Report a bug[/url]`;
+const body = fs.readFileSync('Workshop-EN.txt','utf8').replace(/\r\n/g,'\n')
+    .split('\n').filter(line => !line.includes(']Report a bug[/url]')).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+fs.writeFileSync('Workshop-EN.txt',header+'\n\n'+body+'\n');
+fs.writeFileSync('Assets/entity/ArcadeCharge.csx',script.replace(/\r\n/g,'\n'));

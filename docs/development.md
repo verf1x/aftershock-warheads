@@ -2,6 +2,16 @@
 
 The game loads the single script in Assets/entity. Edit `Source/*.cs` and run `node build-addon.cjs` to rebuild it. The model and sound generators use Node and ffmpeg on the developer machine. Run `node models.cjs` for the airframes, `node blast-meshes.cjs` for the fire and debris meshes and `node sounds.cjs` for the launch and rumble tracks. The editor compiles the assets.
 
+## Releases
+
+The first numbered release is v1.0.0. Increase the patch number for fixes, the minor number for new features, or the major number for incompatible changes.
+
+1. Change `VERSION` (for example, `1.0.1`) and add `releases/1.0.1.md` with the release notes.
+2. Run `node build-addon.cjs` and `node tools/check.cjs`. Commit the generated Workshop text and script along with the changes.
+3. Push or merge to `main`. GitHub Actions checks the generated files, entity references, models and balance. If the version is new, the workflow tags the tested commit and publishes a GitHub Release. Existing releases stay unchanged. Pull requests only run checks.
+
+GitHub publishes source snapshots. Run the in-game tests below and use the s&box Workshop Publisher for the playable build. Update item 3857899629 with the matching `Workshop-EN.txt` only after that build is live. Keep the Steam login on the publishing machine.
+
 ## Blast balance
 
 `Source/BlastProfile.cs` sets radius, damage and push at spawn. The old prefab values are defaults. Run `check-balance.txt` to check loaded profiles, family ordering and paired variants. The build rejects missing or duplicate entries.

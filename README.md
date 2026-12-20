@@ -2,6 +2,8 @@
 
 # Aftershock Warheads
 
+[Latest release](https://github.com/verf1x/aftershock-warheads/releases/latest) · [Build checks](https://github.com/verf1x/aftershock-warheads/actions/workflows/release.yml)
+
 73 bombs, rockets and other explosives for Sandbox in s&box. An unofficial remake of [Dub’s GWarheads](https://steamcommunity.com/sharedfiles/filedetails/?id=2533054539).
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857899629) · [Report a bug](https://github.com/verf1x/aftershock-warheads/issues/new?template=bug.yml) · [Development and tests](docs/development.md)
