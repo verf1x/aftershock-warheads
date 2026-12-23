@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "5d004399-9e12-4907-b591-f785e44d1d2c",
+    "Path": "entity/aw_sc100.prefab"
+  },
+  "Title": "AW · SC-100",
+  "Description": "Срабатывает от сильного удара без нажатия E. Одиночный взрыв",
+  "Category": "Aftershock Warheads/Одиночный взрыв",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

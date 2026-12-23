@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "5e12320b-8fd8-46c1-90e0-167952f2b35b",
+    "Path": "entity/aw_gp500.prefab"
+  },
+  "Title": "AW · GP 500 lb",
+  "Description": "Срабатывает от сильного удара без нажатия E. Одиночный взрыв",
+  "Category": "Aftershock Warheads/Одиночный взрыв",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

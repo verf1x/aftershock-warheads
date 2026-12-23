@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "2a5c8f6c-4027-4c0b-9b6a-04d27c7046e8",
+    "Path": "entity/aw_gp1000.prefab"
+  },
+  "Title": "AW · GP 1000 lb",
+  "Description": "Срабатывает от сильного удара без нажатия E. Одиночный взрыв",
+  "Category": "Aftershock Warheads/Одиночный взрыв",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

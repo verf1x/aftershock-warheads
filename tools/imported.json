@@ -1,0 +1,590 @@
+{
+  "agm62": {
+    "source": "models/bombs/gbu/agm62.mdl",
+    "mesh": "agm62",
+    "materials": [
+      "aw_7cfed673abb6c9",
+      "aw_beaf572e013ed8"
+    ]
+  },
+  "agm62nuke": {
+    "source": "models/bombs/gbu/agm62.mdl",
+    "mesh": "agm62",
+    "materials": [
+      "aw_7cfed673abb6c9",
+      "aw_beaf572e013ed8"
+    ]
+  },
+  "aim": {
+    "source": "models/missiles/aim9m.mdl",
+    "mesh": "aim",
+    "materials": [
+      "aw_7cfed673abb6c9",
+      "aw_8341c1c147feda"
+    ]
+  },
+  "balls": {
+    "source": "models/dub/models/deez.mdl",
+    "mesh": "balls",
+    "materials": [
+      "aw_34384a99a451a2"
+    ]
+  },
+  "b61": {
+    "source": "models/chappi/b61.mdl",
+    "mesh": "b61",
+    "materials": [
+      "aw_92313d6b8bcbe5"
+    ]
+  },
+  "blockbuster": {
+    "source": "models/chappi/cookie_alt.mdl",
+    "mesh": "blockbuster",
+    "materials": [
+      "aw_671fa64388984a",
+      "aw_e985745b02e35c"
+    ]
+  },
+  "blu82": {
+    "source": "models/squeegy/daisycutter.mdl",
+    "mesh": "blu82",
+    "materials": [
+      "aw_41f4edf3d71997",
+      "aw_8247488924e9f6",
+      "aw_fc17edd9875505"
+    ]
+  },
+  "bolt": {
+    "source": "models/dub/models/bolt117.mdl",
+    "mesh": "bolt",
+    "materials": [
+      "aw_0327a6b9524cfa",
+      "aw_7b9091dd5f431a"
+    ]
+  },
+  "castle": {
+    "source": "models/dub/models/mark21.mdl",
+    "mesh": "castle",
+    "materials": [
+      "aw_a216b78430bbaa"
+    ]
+  },
+  "cbu": {
+    "source": "models/military2/bomb/bomb_cbu.mdl",
+    "mesh": "cbu",
+    "materials": [
+      "aw_6b392642ad3b9b"
+    ]
+  },
+  "dirtybomb": {
+    "source": "models/failure/298/298.mdl",
+    "mesh": "dirtybomb",
+    "materials": [
+      "aw_4092ac1d998a3c",
+      "aw_4e951410ad9c93"
+    ]
+  },
+  "fab100": {
+    "source": "models/bombs/fab100.mdl",
+    "mesh": "fab100",
+    "materials": [
+      "aw_810f2ba3497f42"
+    ]
+  },
+  "fab50": {
+    "source": "models/bombs/fab50.mdl",
+    "mesh": "fab50",
+    "materials": [
+      "aw_ab5d18c041d8f6"
+    ]
+  },
+  "fab250": {
+    "source": "models/bombs/fab250.mdl",
+    "mesh": "fab250",
+    "materials": [
+      "aw_ac5e1a8b6ae9b1"
+    ]
+  },
+  "fab500": {
+    "source": "models/bombs/fab500.mdl",
+    "mesh": "fab500",
+    "materials": [
+      "aw_f44f09dde756d0"
+    ]
+  },
+  "fab5000": {
+    "source": "models/bombs/fab500.mdl",
+    "mesh": "fab500",
+    "materials": [
+      "aw_f44f09dde756d0"
+    ]
+  },
+  "fae": {
+    "source": "models/military2/bomb/bomb_kab.mdl",
+    "mesh": "fae",
+    "materials": [
+      "aw_23ba554b79d69b"
+    ]
+  },
+  "falcon": {
+    "source": "models/thedoctor/missile_moskit.mdl",
+    "mesh": "falcon",
+    "materials": [
+      "aw_b38d4692584647"
+    ]
+  },
+  "fart": {
+    "source": "models/dub/poopie.mdl",
+    "mesh": "fart",
+    "materials": [
+      "aw_d52d55364ae24a"
+    ]
+  },
+  "fatman": {
+    "source": "models/thedoctor/fatman.mdl",
+    "mesh": "fatman",
+    "materials": [
+      "aw_4f69ffa8876fce",
+      "aw_7cfed673abb6c9",
+      "aw_afcd9e8d4361fb",
+      "aw_ef1e51afebdbcb"
+    ]
+  },
+  "fatman_norm": {
+    "source": "models/thedoctor/fatman.mdl",
+    "mesh": "fatman",
+    "materials": [
+      "aw_4f69ffa8876fce",
+      "aw_7cfed673abb6c9",
+      "aw_afcd9e8d4361fb",
+      "aw_ef1e51afebdbcb"
+    ]
+  },
+  "foab": {
+    "source": "models/dub/models/foab.mdl",
+    "mesh": "foab",
+    "materials": [
+      "aw_7b9091dd5f431a",
+      "aw_f88d55e0b3c3c5"
+    ]
+  },
+  "gadget": {
+    "source": "models/thedoctor/gadget.mdl",
+    "mesh": "gadget",
+    "materials": [
+      "aw_563827aa00660e",
+      "aw_eb306ed53b829c"
+    ]
+  },
+  "gbu28": {
+    "source": "models/failure/bunkerbuster/bunkerbuster.mdl",
+    "mesh": "gbu28",
+    "materials": [
+      "aw_815f10970954a6",
+      "aw_83082e39b35a99",
+      "aw_bf4bae5c457f66",
+      "aw_c4a9dcbf72e6b2"
+    ]
+  },
+  "gp100": {
+    "source": "models/military2/bomb/bomb_mk82.mdl",
+    "mesh": "gp100",
+    "materials": [
+      "aw_611cad8d729861",
+      "aw_b544dee64ee2f1"
+    ]
+  },
+  "gp1000lb": {
+    "source": "models/thedoctor/bomb_gbu.mdl",
+    "mesh": "gp1000lb",
+    "materials": [
+      "aw_c8535ebec76b99"
+    ]
+  },
+  "grandslam": {
+    "source": "models/failure/grandslam/grandslam.mdl",
+    "mesh": "grandslam",
+    "materials": [
+      "aw_008ac32c98b240",
+      "aw_630279e06de188",
+      "aw_e12575bdf06b95"
+    ]
+  },
+  "harpoon": {
+    "source": "models/thedoctor/missile_harpoon.mdl",
+    "mesh": "harpoon",
+    "materials": [
+      "aw_0c09edcffde12f"
+    ]
+  },
+  "hvar": {
+    "source": "models/missiles/hvar.mdl",
+    "mesh": "hvar",
+    "materials": [
+      "aw_6faed84f858992"
+    ]
+  },
+  "jdam": {
+    "source": "models/military2/bomb/bomb_jdam.mdl",
+    "mesh": "jdam",
+    "materials": [
+      "aw_d56fd11ea12544"
+    ]
+  },
+  "littleboy": {
+    "source": "models/thedoctor/littleboy.mdl",
+    "mesh": "littleboy",
+    "materials": [
+      "aw_cc091b0a2b2a5e",
+      "aw_fc08a300c7864e"
+    ]
+  },
+  "littleboy_fizzle": {
+    "source": "models/thedoctor/littleboy.mdl",
+    "mesh": "littleboy",
+    "materials": [
+      "aw_cc091b0a2b2a5e",
+      "aw_fc08a300c7864e"
+    ]
+  },
+  "m118": {
+    "source": "models/bombs/an_m66.mdl",
+    "mesh": "m118",
+    "materials": [
+      "aw_ee0e9316953310"
+    ]
+  },
+  "m388": {
+    "source": "models/thedoctor/davy.mdl",
+    "mesh": "m388",
+    "materials": [
+      "aw_78c1e1005f14fa",
+      "aw_7cfed673abb6c9",
+      "aw_9257b36239177f"
+    ]
+  },
+  "m390": {
+    "source": "models/failure/mk6/mk6.mdl",
+    "mesh": "m390",
+    "materials": [
+      "aw_64bedef9ea1cae",
+      "aw_d6c44b28c81a21"
+    ]
+  },
+  "m64": {
+    "source": "models/model/bombs/500lb.mdl",
+    "mesh": "m64",
+    "materials": [
+      "aw_ecf83a43a5f9b0"
+    ]
+  },
+  "m65": {
+    "source": "models/model/bombs/1000lb.mdl",
+    "mesh": "m65",
+    "materials": [
+      "aw_ecf83a43a5f9b0"
+    ]
+  },
+  "mark77": {
+    "source": "models/thedoctor/napalm.mdl",
+    "mesh": "mark77",
+    "materials": [
+      "aw_7efa90a8f5cc45"
+    ]
+  },
+  "mk5": {
+    "source": "models/dub/models/mark5.mdl",
+    "mesh": "mk5",
+    "materials": [
+      "aw_34384a99a451a2",
+      "aw_fc1b5e0694b18b"
+    ]
+  },
+  "mk5_dirt": {
+    "source": "models/dub/models/mark5.mdl",
+    "mesh": "mk5",
+    "materials": [
+      "aw_34384a99a451a2",
+      "aw_fc1b5e0694b18b"
+    ]
+  },
+  "mk82": {
+    "source": "models/bombs/gbu/gbu12.mdl",
+    "mesh": "mk82",
+    "materials": [
+      "aw_0fd5576439e800",
+      "aw_23e20f22b6bbc1"
+    ]
+  },
+  "mk83": {
+    "source": "models/bombs/gbu/gbu16.mdl",
+    "mesh": "mk83",
+    "materials": [
+      "aw_e36924a069d28f",
+      "aw_ed214b5230a088"
+    ]
+  },
+  "mk84": {
+    "source": "models/bombs/gbu/gbu10_fold.mdl",
+    "mesh": "mk84",
+    "materials": [
+      "aw_7b827e7128db16",
+      "aw_8be19d3aaaa597"
+    ]
+  },
+  "moab": {
+    "source": "models/chappi/moab.mdl",
+    "mesh": "moab",
+    "materials": [
+      "aw_36d932835b634f"
+    ]
+  },
+  "mop": {
+    "source": "models/squeegy/fab.mdl",
+    "mesh": "mop",
+    "materials": [
+      "aw_41f4edf3d71997",
+      "aw_8247488924e9f6"
+    ]
+  },
+  "no25": {
+    "source": "models/model/bombs/japanese_250kg.mdl",
+    "mesh": "no25",
+    "materials": [
+      "aw_ed1432bef81e8a"
+    ]
+  },
+  "no50": {
+    "source": "models/model/bombs/japanese_500kg.mdl",
+    "mesh": "no50",
+    "materials": [
+      "aw_ed1432bef81e8a"
+    ]
+  },
+  "no80": {
+    "source": "models/model/bombs/japanese_800kg.mdl",
+    "mesh": "no80",
+    "materials": [
+      "aw_5a64e9ce427b1c"
+    ]
+  },
+  "r17": {
+    "source": "models/thedoctor/missile_r-17.mdl",
+    "mesh": "r17",
+    "materials": [
+      "aw_34fe4aab41fb20"
+    ]
+  },
+  "rds1": {
+    "source": "models/failure/fatman/fatman.mdl",
+    "mesh": "rds1",
+    "materials": [
+      "aw_20cc43639cf948",
+      "aw_4d0eac85fbdae9",
+      "aw_8fd02c20eeaa81"
+    ]
+  },
+  "sc1800": {
+    "source": "models/model/bombs/sc1000.mdl",
+    "mesh": "sc1800",
+    "materials": [
+      "aw_9bde7ccc1bbc1c"
+    ]
+  },
+  "shell_he": {
+    "source": "models/thedoctor/howitzer/howitzer_he.mdl",
+    "mesh": "shell_he",
+    "materials": [
+      "aw_a55b7a01f63a1c",
+      "aw_e911c710f2aeea"
+    ]
+  },
+  "shell_in": {
+    "source": "models/thedoctor/howitzer/howitzer_inc.mdl",
+    "mesh": "shell_in",
+    "materials": [
+      "aw_a55b7a01f63a1c",
+      "aw_e911c710f2aeea"
+    ]
+  },
+  "shell_mustard": {
+    "source": "models/thedoctor/howitzer/howitzer_chlorine.mdl",
+    "mesh": "shell_mustard",
+    "materials": [
+      "aw_6cfab88b938b25",
+      "aw_a55b7a01f63a1c"
+    ]
+  },
+  "sm2": {
+    "source": "models/thedoctor/missile_sm2.mdl",
+    "mesh": "sm2",
+    "materials": [
+      "aw_b006b6dfe1d08e"
+    ]
+  },
+  "sparrow": {
+    "source": "models/military2/missile/missile_ssparrow.mdl",
+    "mesh": "sparrow",
+    "materials": [
+      "aw_e0154ede461e2d"
+    ]
+  },
+  "t12": {
+    "source": "models/thedoctor/t12.mdl",
+    "mesh": "t12",
+    "materials": [
+      "aw_e845dbef6f1150"
+    ]
+  },
+  "taepodong": {
+    "source": "models/thedoctor/missile_taepodong.mdl",
+    "mesh": "taepodong",
+    "materials": [
+      "aw_26fb763612d56a"
+    ]
+  },
+  "tallboy": {
+    "source": "models/thedoctor/1000lb.mdl",
+    "mesh": "tallboy",
+    "materials": [
+      "aw_1a985c20bc1349"
+    ]
+  },
+  "thin_man": {
+    "source": "models/chappi/tulip.mdl",
+    "mesh": "thin_man",
+    "materials": [
+      "aw_30abc2d888b63c",
+      "aw_940c1730f62cb1",
+      "aw_daaf491581f734"
+    ]
+  },
+  "tim": {
+    "source": "models/model/bombs/tiny_tim_rocket.mdl",
+    "mesh": "tim",
+    "materials": [
+      "aw_ecf83a43a5f9b0"
+    ]
+  },
+  "tomahawk": {
+    "source": "models/military2/missile/missile_tomahawk.mdl",
+    "mesh": "tomahawk",
+    "materials": [
+      "aw_ec1d407216fecd"
+    ]
+  },
+  "tsar": {
+    "source": "models/thedoctor/tsar.mdl",
+    "mesh": "tsar",
+    "materials": [
+      "aw_52ba719601c55a",
+      "aw_b7a97935db35ac"
+    ]
+  },
+  "type4": {
+    "source": "models/model/bombs/japanese_rocket.mdl",
+    "mesh": "type4",
+    "materials": [
+      "aw_ed1432bef81e8a"
+    ]
+  },
+  "w88": {
+    "source": "models/w88/w88.mdl",
+    "mesh": "w88",
+    "materials": [
+      "aw_de8a27b3611d27"
+    ]
+  },
+  "w48": {
+    "source": "models/thedoctor/atomicshell.mdl",
+    "mesh": "w48",
+    "materials": [
+      "aw_33f24d08804d92",
+      "aw_a55b7a01f63a1c"
+    ]
+  },
+  "gp250": {
+    "source": "models/gbombs/250lbgp.mdl",
+    "mesh": "gp250",
+    "materials": [
+      "aw_664754994e10e9"
+    ]
+  },
+  "gp500": {
+    "source": "models/damik/500lb.mdl",
+    "mesh": "gp500",
+    "materials": [
+      "aw_361356e3eeae77"
+    ]
+  },
+  "gp1000": {
+    "source": "models/gredwitch/bombs/1000lbgp.mdl",
+    "mesh": "gp1000",
+    "materials": [
+      "aw_95d56f7c801d2c"
+    ]
+  },
+  "gbu38": {
+    "source": "models/gbombs/bomb_jdam.mdl",
+    "mesh": "jdam",
+    "materials": [
+      "aw_d56fd11ea12544"
+    ]
+  },
+  "sc100": {
+    "source": "models/gredwitch/bombs/sc100.mdl",
+    "mesh": "sc100",
+    "materials": [
+      "aw_24f440cf8f157e"
+    ]
+  },
+  "sc250": {
+    "source": "models/gredwitch/bombs/sc250.mdl",
+    "mesh": "sc250",
+    "materials": [
+      "aw_24f440cf8f157e"
+    ]
+  },
+  "sc500": {
+    "source": "models/gredwitch/bombs/sc500.mdl",
+    "mesh": "sc500",
+    "materials": [
+      "aw_24f440cf8f157e"
+    ]
+  },
+  "sc1000": {
+    "source": "models/gredwitch/bombs/sc1000.mdl",
+    "mesh": "sc1000",
+    "materials": [
+      "aw_24f440cf8f157e"
+    ]
+  },
+  "hydra": {
+    "source": "models/weltensturm/wac/rockets/rocket01.mdl",
+    "mesh": "hydra",
+    "materials": [
+      "aw_c6023e11a7302d"
+    ]
+  },
+  "nebel": {
+    "source": "models/gbombs/nebelwerfer_rocket.mdl",
+    "mesh": "nebel",
+    "materials": [
+      "aw_1f8818484edf82"
+    ]
+  },
+  "rp3": {
+    "source": "models/doi/ty_missile.mdl",
+    "mesh": "rp3",
+    "materials": [
+      "aw_c2e51850f55061"
+    ]
+  },
+  "v1": {
+    "source": "models/gredwitch/bombs/v1.mdl",
+    "mesh": "v1",
+    "materials": [
+      "aw_2bb8c6ebe3c5a5"
+    ]
+  }
+}

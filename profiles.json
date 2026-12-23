@@ -655,5 +655,113 @@
     "step": 100,
     "damage": 268000,
     "radius": 13700
+  },
+  "gp250": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 1360,
+    "radius": 40
+  },
+  "gp500": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 3000,
+    "radius": 1400
+  },
+  "gp1000": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 6000,
+    "radius": 2850
+  },
+  "gbu38": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 13000,
+    "radius": 2050
+  },
+  "sc100": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 0.3,
+    "force": 155,
+    "step": 100,
+    "damage": 1360,
+    "radius": 40
+  },
+  "sc250": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 3000,
+    "radius": 1400
+  },
+  "sc500": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 6000,
+    "radius": 2850
+  },
+  "sc1000": {
+    "impulse": 0,
+    "burn": 0,
+    "shock": 1,
+    "force": 155,
+    "step": 100,
+    "damage": 18000,
+    "radius": 5000
+  },
+  "hydra": {
+    "impulse": 85,
+    "burn": 5,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 2652,
+    "radius": 1200
+  },
+  "nebel": {
+    "impulse": 135,
+    "burn": 5,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 26524,
+    "radius": 1400
+  },
+  "rp3": {
+    "impulse": 85,
+    "burn": 5,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 2652,
+    "radius": 1200
+  },
+  "v1": {
+    "impulse": 135,
+    "burn": 5,
+    "shock": 0.4,
+    "force": 690,
+    "step": 100,
+    "damage": 26524,
+    "radius": 2800
   }
 }

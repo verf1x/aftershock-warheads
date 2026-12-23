@@ -1,9 +1,9 @@
 var scene=Game.ActiveScene;foreach(var o in scene.GetAllObjects(true).Where(x=>x.Name=="AW preview").ToArray())o.Destroy();
 var p=Player.FindLocalPlayer();if(!p.IsValid())return "no player";var pc=p.Controller;
 var trials=new Dictionary<string,GameObject>(); int i=0;
-foreach(var id in new[]{"hvar","aim","sparrow","r17","type4","tim","sm2","harpoon","tomahawk","taepodong","falcon"}){
+foreach(var id in new[]{"hvar","aim","sparrow","r17","type4","tim","sm2","harpoon","tomahawk","taepodong","falcon","hydra","nebel","rp3","v1"}){
 var sent=ResourceLibrary.Get<ScriptedEntity>("entity/aw_"+id+".sent");
-var go=GameObject.Clone(sent.Prefab,new CloneConfig {Transform=new Transform(p.EyeTransform.Position+new Vector3(550,-1600+i*320,2700),Rotation.Identity)});
+var go=GameObject.Clone(sent.Prefab,new CloneConfig {Transform=new Transform(p.EyeTransform.Position+new Vector3(550,(i-7)*320,2700),Rotation.Identity)});
 go.NetworkSpawn();trials[id]=go;i++;}
 await Task.Delay(320);
 var reports=new List<string>();var start=Time.Now;

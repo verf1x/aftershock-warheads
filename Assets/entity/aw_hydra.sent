@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "b141a14b-5aad-468e-8a9a-d33d910963a5",
+    "Path": "entity/aw_hydra.prefab"
+  },
+  "Title": "AW · M247 Hydra 70",
+  "Description": "E — Запуск. Полёт по прямой",
+  "Category": "Aftershock Warheads/Ракеты",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

@@ -1,0 +1,16 @@
+{
+  "RequiredMount": "",
+  "IsMountAvailable": true,
+  "PreviewIcon": "",
+  "PreviewModel": "",
+  "Prefab": {
+    "Id": "be3de748-7cc1-4cc4-9bff-0b3b87b28696",
+    "Path": "entity/aw_rp3.prefab"
+  },
+  "Title": "AW · RP-3",
+  "Description": "E — Запуск. Полёт по прямой",
+  "Category": "Aftershock Warheads/Ракеты",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

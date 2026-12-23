@@ -4,13 +4,15 @@
 
 [Latest release](https://github.com/verf1x/sbox-aftershock-warheads/releases/latest) · [Build checks](https://github.com/verf1x/sbox-aftershock-warheads/actions/workflows/release.yml)
 
-73 bombs, rockets and other explosives for Sandbox in s&box. An unofficial remake of [Dub’s GWarheads](https://steamcommunity.com/sharedfiles/filedetails/?id=2533054539).
+85 bombs, rockets and other explosives for Sandbox in s&box. An unofficial remake of [Dub’s GWarheads](https://steamcommunity.com/sharedfiles/filedetails/?id=2533054539).
+
+Version 1.1.0 includes the 19 spawnable items from [Gredwitch Base](https://steamcommunity.com/sharedfiles/filedetails/?id=3861567377). Seven use existing Aftershock entries. The other twelve use models from [Gredwitch’s Base](https://steamcommunity.com/sharedfiles/filedetails/?id=1131455085), timings from the original prefabs and Aftershock effects. Another 66 models come from GWarheads. Seven objects keep their Aftershock models because the archives refer to external assets. No additional downloads are required.
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857899629) · [Report a bug](https://github.com/verf1x/sbox-aftershock-warheads/issues/new?template=bug.yml) · [Development and tests](docs/development.md)
 
 <br clear="right">
 
-![New explosion effects on Construct](Gallery/00-New-effects.jpg)
+![85 spawnable items in Aftershock Warheads](Gallery/06-85-items.jpg)
 
 ## Play
 

@@ -1,0 +1,43 @@
+// Disposable, empty level with a flat floor. Record actual blast positions.
+var scene=Game.ActiveScene;
+var p=Player.FindLocalPlayer();
+if(!p.IsValid() || Connection.All.Count()!=1) return "Use a solo session";
+var trials=new Dictionary<string,GameObject>();
+var sites=new Dictionary<string,Vector3>();
+var failed=new List<string>();
+var origin=p.WorldPosition;
+var floor=scene.Trace.Ray(origin+Vector3.Forward*1000+Vector3.Up*2000,origin+Vector3.Forward*1000-Vector3.Up*2000).Run();
+if(!floor.Hit)return "No floor";
+var height=floor.EndPosition.z;
+var seen=new HashSet<GameObject>(scene.GetAllObjects(true).Where(o=>o.Name=="AW blast front"));
+using var hook=scene.AddHook(GameObjectSystem.Stage.StartUpdate,0,()=>{
+    foreach(var wave in scene.GetAllComponents<Component>().Where(c=>c.GetType().Name=="AWBlastWave"))
+    {
+        if(!seen.Add(wave.GameObject) || trials.Count==0)continue;
+        var pos=wave.WorldPosition;
+        int lane=(int)Math.Round((pos.y-origin.y)/310f)+7;
+        if(lane>=0 && lane<trials.Count)sites[trials.Keys.ElementAt(lane)]=pos;
+    }
+},"AW rocket impacts","Record blast positions");
+try {
+    foreach(var id in new[]{"hvar","aim","sparrow","r17","type4","tim","sm2","harpoon","tomahawk","taepodong","falcon","hydra","nebel","rp3","v1"}){
+        var sent=ResourceLibrary.Get<ScriptedEntity>("entity/aw_"+id+".sent");
+        var pos=origin.WithZ(height)+new Vector3(1000,(trials.Count-7)*310,2850);
+        var go=GameObject.Clone(sent.Prefab,new CloneConfig {Transform=new Transform(pos,Rotation.From(new Angles(85,0,0)))});
+        go.NetworkSpawn();
+        trials.Add(id,go);
+    }
+    await Task.Delay(150);
+    foreach(var (id,go) in trials){
+        var body=go.GetComponent<Rigidbody>();
+        body.MotionEnabled=false;
+        body.Velocity=Vector3.Zero;
+        var c=go.GetComponents<Component>().First(x=>x.GetType().Name=="ArcadeCharge");
+        foreach(var (key,value) in new[]{("Radius",65f),("Power",1f),("Push",0f)})c.GetType().GetProperty(key).SetValue(c,value);
+        if(!((Component.IPressable)c).Press(new Component.IPressable.Event {Source=p.Controller,Ray=p.EyeTransform.ForwardRay}))failed.Add(id+" launch");
+    }
+    await Task.Delay(4500);
+    foreach(var (id,go) in trials)
+        if(go.IsValid()||!sites.TryGetValue(id,out var hit)||Math.Abs(hit.z-height)>160)failed.Add(id+" hit "+(go.IsValid()?go.WorldPosition.ToString():"gone"));
+    return new{count=trials.Count,impacts=sites.Count,failed};
+} finally {foreach(var go in trials.Values)if(go.IsValid())go.Destroy();}

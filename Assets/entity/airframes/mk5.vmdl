@@ -1,6 +1,6 @@
 <!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc29:version{3cec427c-1b0e-4d48-a90a-0436f33a6041} -->
 { rootNode = { _class = "RootNode" children = [
- { _class = "MaterialGroupList" children = [ { _class = "DefaultMaterialGroup" remaps = [] use_global_default = true global_default_material = "entity/airframes/enamel.vmat" } ] },
- { _class = "RenderMeshList" children = [ { _class = "RenderMeshFile" name = "shell" filename = "entity/airframes/mk5.obj" import_scale = 1.0 } ] },
- { _class = "PhysicsShapeList" children = [ { _class = "PhysicsHullFile" name = "hull" filename = "entity/airframes/mk5.obj" surface_prop = "metal" import_scale = 1.0 } ] }
+ { _class = "MaterialGroupList" children = [ { _class = "DefaultMaterialGroup" remaps = [{ from = "aw_34384a99a451a2.vmat" to = "awpaint/aw_34384a99a451a2.vmat" }, { from = "aw_fc1b5e0694b18b.vmat" to = "awpaint/aw_fc1b5e0694b18b.vmat" }] use_global_default = false } ] },
+ { _class = "RenderMeshList" children = [ { _class = "RenderMeshFile" name = "shell" filename = "entity/airframes/mk5.obj" import_scale = 0.8564369 } ] },
+ { _class = "PhysicsShapeList" children = [ { _class = "PhysicsHullFile" name = "hull" filename = "entity/airframes/mk5.obj" surface_prop = "metal" import_scale = 0.8564369 } ] }
  ] } }

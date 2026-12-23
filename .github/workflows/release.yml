@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Rebuild and check all 73 items
+      - name: Rebuild and check all spawnable items
         run: |
           node build-addon.cjs
           node tools/check.cjs

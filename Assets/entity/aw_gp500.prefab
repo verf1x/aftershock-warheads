@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "666f1dce-9882-4619-a40b-af2640c01a72",
+    "__version": 2,
+    "Name": "GP 500 lb",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "6dcb9621-fcef-4f13-93c9-4b7e9efb0439",
+        "__enabled": true,
+        "Model": "entity/airframes/gp500.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "e8c0a1fa-828c-440d-b638-a5dcf247f8a7",
+        "__enabled": true,
+        "ArmDelay": 0.1,
+        "MaxDelay": 0,
+        "Timer": -1,
+        "Impact": 200,
+        "Life": 50,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "blast",
+        "Radius": 1400,
+        "Power": 3000,
+        "Push": 1.607,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 1,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

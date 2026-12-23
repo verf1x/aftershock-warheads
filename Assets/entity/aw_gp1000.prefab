@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "a65558d0-e2f8-444e-a386-2321d67675a4",
+    "__version": 2,
+    "Name": "GP 1000 lb",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "f5dfca5b-3118-47ba-bd5e-c851410b1dbb",
+        "__enabled": true,
+        "Model": "entity/airframes/gp1000.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "41774c93-dd7e-48b1-ad99-6799632e0d8e",
+        "__enabled": true,
+        "ArmDelay": 0.1,
+        "MaxDelay": 0,
+        "Timer": -1,
+        "Impact": 200,
+        "Life": 100,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "blast",
+        "Radius": 2850,
+        "Power": 6000,
+        "Push": 1.881,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 1,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

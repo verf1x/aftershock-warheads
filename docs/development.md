@@ -1,6 +1,12 @@
 ## Development
 
-The game loads the single script in Assets/entity. Edit `Source/*.cs` and run `node build-addon.cjs` to rebuild it. The model and sound generators use Node and ffmpeg on the developer machine. Run `node models.cjs` for the airframes, `node blast-meshes.cjs` for the fire and debris meshes and `node sounds.cjs` for the launch and rumble tracks. The editor compiles the assets.
+The game loads the single script in Assets/entity. Edit `Source/*.cs` and run `node build-addon.cjs` to rebuild it. The model and sound generators use Node and ffmpeg on the developer machine. Run `node models.cjs` for the seven procedural models, `node blast-meshes.cjs` for the fire and debris meshes and `node sounds.cjs` for the launch and rumble tracks. The editor compiles the assets.
+
+## Imported models
+
+The editor builds directly from the checked-in assets. The two GMod archives are only needed to repeat the conversion. Set GW to the GWarheads archive (2533054539) and GMA to Gredwitch’s Base (1131455085). From the repository root run `uv run --no-project --with srctools --with pillow python tools/import_gma.py <staging-directory>`. Use a fresh directory outside Assets. Compare the output before copying entity/airframes and awpaint into Assets and imported.json into tools. Keep existing asset GUIDs.
+
+The importer reads the default body groups and skin, caps diffuse textures at 512 pixels and fits the mesh to the original Aftershock length. Missing eyeglass and no_material slots use dark paint. The 78 imported model definitions share 72 OBJ files. Keep separate VMDL paths because ArcadeCharge reads profile IDs from model names. The barrel, propane canister, C4, grenade, bucket, TNT and trash bin use the procedural generator. Run `node tools/check.cjs` and the editor's check-prefabs.txt after rebuilding.
 
 ## Releases
 
@@ -28,13 +34,13 @@ Up to four plumes use ray marching at once. Extra blasts use drifting sprites un
 
 The shader reads the opaque depth buffer and stops each ray at the nearest wall or prop. To check occlusion, put a wall between the camera and a distant blast so it hides half the plume. The visible half should end at the edge of the wall. Dust that has already reached the camera side of the wall can still be visible.
 
-Run `check-smoke.txt` in a fresh test session to check that all 73 items load the material and start drifting. The test clears the effects between blasts. To check the full animation, watch an Mk 83 for five seconds and a Mark-3 for thirty seconds from a fixed camera.
+Run `check-smoke.txt` in a fresh test session to check that all 85 items load the material and start drifting. The test clears the effects between blasts. To check the full animation, watch an Mk 83 for five seconds and a Mark-3 for thirty seconds from a fixed camera.
 
 ## Tests
 
-The `check-*.txt` files contain individual sbox-cli run_csharp tests. Use a disposable Sandbox play session. The tests spawn objects and trigger explosions. The flight test launches all 11 rockets horizontally. Compare the signed forward speed in game units per second to flight-gmod.txt. Its columns are entity, game time since activation, forward speed, displacement and vertical speed. The GMod baseline used gm_flatgrass with the installed GWarheads archive mounted in isolation and the original rocket scripts. Timing varies by physics tick.
+The `check-*.txt` files contain individual sbox-cli run_csharp tests. Use a disposable Sandbox play session. The tests spawn objects and trigger explosions. Run check-compatibility.txt in the editor before starting play. Its temporary script triggers a hotload. The flight test launches all 15 rockets horizontally. Use check-rocket-impacts.txt on a clear flat floor to verify all 15 also detonate near the surface. Compare forward speeds for the original 11 rockets to flight-gmod.txt. Its columns are entity, game time since activation, forward speed, displacement and vertical speed. The GMod baseline used gm_flatgrass with the installed GWarheads archive mounted in isolation and the original rocket scripts. Timing varies by physics tick.
 
-Run `check-first-impact.txt` on Flatgrass to drop all 73 items. The test reduces blast damage and range to isolate the drops. Expect 53 first-contact detonations and 20 items that stay intact. The game checks the bomb's speed just before contact, so a rebound no longer masks the impact. Unlike the original advanced bombs, these can go off on the first hard hit without arming.
+Run `check-first-impact.txt` on Flatgrass to drop all 85 items. The test reduces blast damage and range to isolate the drops. Expect 61 first-contact detonations and 24 intact objects. The game checks the bomb's speed just before contact, so a rebound no longer masks the impact. Unlike the original advanced bombs, these can go off on the first hard hit without arming.
 
 Run `check-fps.txt` on Flatgrass to measure six Mk-82 effects and one and four Mark-3 effects. The test starts the waves directly to isolate them from the initial damage and debris. Compare runs with the same window focus, frame cap, map and camera. The particle counter includes nearly transparent particles.
 
@@ -44,7 +50,7 @@ Run `check-fallout-range.txt` after spawn protection ends. It overlaps two zones
 
 ## Visual references
 
-Original game meshes, with proportions adjusted for Sandbox. Variants share family silhouettes. No photos, GMA files or third-party game models are included.
+These references informed the earlier procedural models. For the current mesh sources, see Imported models above.
 
 - [Fat Man casing, National Museum of the Pacific War](https://www.pacificwarmuseum.org/visit/exhibits/artifacts/bomb-casing)
 - [HVAR, National Museum of the US Air Force](https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196091/5-inch-hvar/)

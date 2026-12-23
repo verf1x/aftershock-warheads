@@ -1,6 +1,6 @@
 var scene=Game.ActiveScene;
 var player=Player.FindLocalPlayer();
-if(!player.IsValid()||scene.Name!="Flatgrass")return "Use disposable Flatgrass";
+if(!player.IsValid()||(scene.Name!="Flatgrass" && !scene.GetAllObjects(true).Any(o=>o.Name=="AW temporary test floor")))return "Use disposable Flatgrass";
 var count=4;
 var detonate=true;
 var sent=ResourceLibrary.Get<ScriptedEntity>("entity/aw_fatman_norm.sent");

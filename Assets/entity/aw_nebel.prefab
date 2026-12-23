@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "f504f56b-1262-40c7-bf95-0be9433ba510",
+    "__version": 2,
+    "Name": "Nebelwerfer",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "f28752d7-6a79-40ba-886b-6b96e3d71c56",
+        "__enabled": true,
+        "Model": "entity/airframes/nebel.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "79698b17-7fe6-4d78-96e5-e741eae44ce0",
+        "__enabled": true,
+        "ArmDelay": 0.5,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 200,
+        "Life": 20,
+        "Rocket": true,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "flight",
+        "Radius": 1400,
+        "Power": 26524,
+        "Push": 1.425,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 135,
+        "Burn": 5,
+        "Shock": 0.4,
+        "WaveStep": 1000,
+        "WaveKick": 690
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

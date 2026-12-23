@@ -38,20 +38,20 @@ public sealed class AWBlastProfile
         Group(t, 510, 470, .81f, "c4");
         Group(t, 560, 610, .86f, "dirtybomb");
         Group(t, 640, 850, .95f, "shell_he type4");
-        Group(t, 760, 1100, 1.04f, "aim hvar");
+        Group(t, 760, 1100, 1.04f, "aim hvar hydra rp3");
         Group(t, 890, 1450, 1.12f, "fab50");
         Group(t, 1050, 1950, 1.21f, "sparrow");
-        Group(t, 1200, 2600, 1.31f, "tim fab100 gp100");
+        Group(t, 1200, 2600, 1.31f, "tim fab100 gp100 gp250 sc100 nebel");
         Group(t, 1420, 3400, 1.42f, "sm2");
         // Fire bombs trade pressure for a broad, long-lived flame.
         Group(t, 1550, 2200, 1.05f, "fae mark77");
 
         // General purpose, guided and penetrating bombs.
-        Group(t, 2050, 6200, 1.68f, "fab250 no25 m64 mk82 gp1000lb harpoon");
+        Group(t, 2050, 6200, 1.68f, "fab250 no25 m64 mk82 gp1000lb harpoon gp500 gbu38 sc250");
         Group(t, 2500, 8800, 1.84f, "agm62 bolt");
-        Group(t, 3100, 12500, 2.01f, "fab500 no50 m65 mk83 jdam tomahawk gbu28");
+        Group(t, 3100, 12500, 2.01f, "fab500 no50 m65 mk83 jdam tomahawk gbu28 gp1000 sc500 v1");
         Group(t, 3750, 17000, 2.17f, "no80 r17 taepodong");
-        Group(t, 4500, 23000, 2.34f, "mk84 m118");
+        Group(t, 4500, 23000, 2.34f, "mk84 m118 sc1000");
         Group(t, 5100, 29500, 2.48f, "blockbuster");
         Group(t, 5900, 40000, 2.63f, "sc1800");
         Group(t, 6900, 56000, 2.82f, "tallboy mop");

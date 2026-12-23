@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "6a86ab33-1a5b-44c7-8d19-2b51b7a1765d",
+    "__version": 2,
+    "Name": "V-1",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "c6d8ff08-3962-4725-89c1-ba9844342aad",
+        "__enabled": true,
+        "Model": "entity/airframes/v1.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "14edb6fe-4096-463d-a36f-b306e0db0c53",
+        "__enabled": true,
+        "ArmDelay": 0.5,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 200,
+        "Life": 20,
+        "Rocket": true,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "flight",
+        "Radius": 2800,
+        "Power": 26524,
+        "Push": 1.691,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 135,
+        "Burn": 5,
+        "Shock": 0.4,
+        "WaveStep": 1000,
+        "WaveKick": 690
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

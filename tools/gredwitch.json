@@ -1,0 +1,21 @@
+{
+  "bomb_2000gp": "m118",
+  "bomb_cbu": "cbu",
+  "bomb_fab250": "fab250",
+  "bomb_gbu12": "gp1000lb",
+  "bomb_mk77": "mark77",
+  "bomb_mk82": "mk82",
+  "rocket_hvar": "hvar",
+  "bomb_250gp": "gp250",
+  "bomb_500gp": "gp500",
+  "bomb_1000gp": "gp1000",
+  "bomb_gbu38": "gbu38",
+  "bomb_sc100": "sc100",
+  "bomb_sc250": "sc250",
+  "bomb_sc500": "sc500",
+  "bomb_sc1000": "sc1000",
+  "rocket_hydra": "hydra",
+  "rocket_nebel": "nebel",
+  "rocket_rp3": "rp3",
+  "rocket_v1": "v1"
+}

@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "137d5b33-8f0b-4509-ba72-cd4e5483ff38",
+    "__version": 2,
+    "Name": "SC-1000",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "51231a50-9883-4eba-a5ba-415af355aed2",
+        "__enabled": true,
+        "Model": "entity/airframes/sc1000.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "9fdcc930-d12a-4da1-a99a-bb16458e6225",
+        "__enabled": true,
+        "ArmDelay": 0.1,
+        "MaxDelay": 0,
+        "Timer": -1,
+        "Impact": 200,
+        "Life": 50,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "blast",
+        "Radius": 5000,
+        "Power": 18000,
+        "Push": 2.178,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 1,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

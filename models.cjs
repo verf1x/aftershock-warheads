@@ -75,18 +75,20 @@ function mesh(id,L,R,vertical=false){
  return {box,turn,slab,finish,band,face};
 }
 // Relative proportions tuned for readable Sandbox props. X points toward the nose.
+const imported=require('./tools/imported.json');
 const groups={
- missile:'aim:114:3:chalk sparrow:139:4:chalk falcon:87:3.7:chalk hvar:68:2.8:silver tim:116:6:silver type4:58:4:pine harpoon:151:7:gray tomahawk:211:10:silver sm2:181:7:chalk r17:310:14:pine taepodong:360:15:chalk',
+ missile:'v1:185:11:gray rp3:76:3:pine nebel:44:4:pine hydra:64:2:olive aim:114:3:chalk sparrow:139:4:chalk falcon:87:3.7:chalk hvar:68:2.8:silver tim:116:6:silver type4:58:4:pine harpoon:151:7:gray tomahawk:211:10:silver sm2:181:7:chalk r17:310:14:pine taepodong:360:15:chalk',
  egg:'fatman_norm:128:30:yellow fatman:128:30:yellow rds1:132:30:olive gadget:58:28:steel mk5:126:24:steel mk5_dirt:126:24:steel',
- boxfin:'littleboy:120:14:pine littleboy_fizzle:120:14:pine thin_man:191:13:navy castle:151:28:steel t12:182:23:olive blockbuster:90:15:pine m64:56:7:olive m65:67:9:olive m118:92:12:olive no25:61:6:pine no50:78:8:pine no80:103:9:pine',
+ boxfin:'gp1000:80:8:pine gp500:62:6:pine gp250:48:5:pine littleboy:120:14:pine littleboy_fizzle:120:14:pine thin_man:191:13:navy castle:151:28:steel t12:182:23:olive blockbuster:90:15:pine m64:56:7:olive m65:67:9:olive m118:92:12:olive no25:61:6:pine no50:78:8:pine no80:103:9:pine',
  heavy:'tsar:274:40:chalk moab:290:20:green blu82:142:26:olive foab:211:21:gray mop:220:15:olive gbu28:202:8:olive mark77:92:9:olive fae:100:9:gray cbu:86:8:olive',
- general:'grandslam:254:23:pine tallboy:194:18:olive sc1800:142:13:steel fab50:42:4:gray fab100:52:5:steel fab250:72:6:gray fab500:88:8:gray fab5000:190:21:gray',
- slick:'agm62:131:9:chalk agm62nuke:131:9:chalk b61:140:7:silver bolt:127:7:olive gp100:74:5:olive gp1000lb:133:6:olive jdam:116:9:olive mk82:88:6:olive mk83:116:8:olive mk84:148:9:olive',
+ general:'sc1000:111:11:steel sc500:83:9:steel sc250:69:7:steel sc100:49:5:steel grandslam:254:23:pine tallboy:194:18:olive sc1800:142:13:steel fab50:42:4:gray fab100:52:5:steel fab250:72:6:gray fab500:88:8:gray fab5000:190:21:gray',
+ slick:'gbu38:93:6:gray agm62:131:9:chalk agm62nuke:131:9:chalk b61:140:7:silver bolt:127:7:olive gp100:74:5:olive gp1000lb:133:6:olive jdam:116:9:olive mk82:88:6:olive mk83:116:8:olive mk84:148:9:olive',
  shell:'shell_he:28:3.6:olive shell_in:28:3.6:rust shell_mustard:28:3.6:yellow w48:34:3.6:ink w88:62:12:navy m388:32:6:olive m390:32:6:blue',
  special:'gas_canister:32:6:rust barrel:35:12:rust tannerite:9:4:chalk trash:35:13:steel dirtybomb:29:10:olive balls:11:5:brass fart:14:5:blue tnt:12:4:red c4:12:4:sand m61:6:1.9:olive'
 };
 for(let [family,list] of Object.entries(groups))for(let item of list.split(' ')){
  let [id,l,r,c]=item.split(':'),L=+l,R=+r;
+ if(imported[id])continue;
  let {turn,slab,box,band,finish,face}=mesh(id,L,R,family==='special'&&!['c4','tnt'].includes(id));
  let is=(...ids)=>ids.includes(id);
  const PI=Math.PI;
@@ -99,7 +101,7 @@ for(let [family,list] of Object.entries(groups))for(let item of list.split(' '))
  function fasteners(x,r,n=18){for(let i=0;i<n;i++)box('steel',(x-.5)*L,R*r,0,.048*R,.031*R,.052*R,2*i*PI/n)}
  function rail(x,y,col='steel',rot=PI/2){box(col,(x-.5)*L,R,0,y*L,R*.09,R*.13,rot)}
  if(family==='missile'){
- let short=is('hvar','type4','tim'),big=is('r17','taepodong'),w=is('tomahawk','harpoon');
+ let short=is('hydra','nebel','rp3','hvar','type4','tim'),big=is('r17','taepodong'),w=is('v1','tomahawk','harpoon');
  let tip=short?'olive':is('aim')?'ink':big?'ink':'chalk';
  shell([[.018,0],[.018,.57,'ink'],[0,.73,'steel'],[0,.92,'steel'],[.014,.99,'steel'],[.055,1],[.68,1],[.75,1,big?'sage':c],[.82,1,is('aim')?'steel':short?'pine':c],[.89,w?.97:.82,tip],[.96,w?.7:.4,tip],[.994,w?.32:.12,tip],[1,0,'ink']]);
  stripe(.065,.015,'steel');stripe(.25,.006,'steel');stripe(.685,.015,big?'chalk':'yellow');stripe(.697,.004);stripe(.81,.009,'steel');
@@ -109,6 +111,11 @@ for(let [family,list] of Object.entries(groups))for(let item of list.split(' '))
  fins(.015,.185,.002,.081,is('aim')?3.9:2.9,is('aim','sparrow')?'steel':c,.09);
  if(is('sparrow','falcon','harpoon','sm2'))fins(.30,.59,.33,.396,is('sparrow')?4.7:2.25,c,.087);
  if(is('aim','falcon')){fins(.714,.811,.7,.726,2.77,'steel',.1);stripe(.79,.055,'steel')}
+ if(id==='v1'){
+   fins(.37,.54,.39,.51,5.1,'pine',.12,2,.75,0);
+   box('steel',-.28*L,0,1.3*R,.13*L,.16*R,1.1*R);
+   turn('steel',[[-.52*L,0],[-.52*L,.3*R],[-.21*L,.47*R],[-.13*L,.47*R],[-.13*L,0]],24,0,1.86*R);
+ }
  if(id==='tomahawk'){fins(.348,.483,.305,.412,5.3,'gray',.105,2,.75,0);box('steel',-.24*L,0,-R,.17*L,.83*R,.52*R)}
  stripe(.41,.016,'rust'); stripe(.605,.004,'ink');rail(.485,.35,'gray');rail(.37,.2,'steel',-PI/2)
  }
@@ -156,10 +163,10 @@ for(let [family,list] of Object.entries(groups))for(let item of list.split(' '))
  else {stripe(.746,.023,'yellow');stripe(.3,.015,'ink');stripe(.24,.006,'silver')}
  rail(.56,.14);
  }else{
- let classic=family==='general',pan=is('agm62','agm62nuke'),guide=is('gp1000lb','bolt','jdam');
+ let classic=family==='general',pan=is('agm62','agm62nuke'),guide=is('gbu38','gp1000lb','bolt','jdam');
  shell([[0,0],[0,.38],[.13,.52],[.28,.86],[.425,1],[.635,1],[.76,classic?.99:.924],[.87,classic?.87:.71],[.944,pan?.76:.44],[.986,pan?.55:.23,'steel'],[1,pan?.33:.1,pan?'ink':'steel'],[1,0,'ink']]);
  fins(0,.24,.015,.135,classic?1.25:1.61,classic?c:'sage',.06,4,.31);
- if(id.startsWith('fab')||id==='sc1800')turn(c,[[-L/2,R*1.21],[-L/2,R*1.26],[-L*.382,R*1.26],[-L*.382,R*1.21],[-L/2,R*1.21]]);
+ if(id.startsWith('fab')||id.startsWith('sc'))turn(c,[[-L/2,R*1.21],[-L/2,R*1.26],[-L*.382,R*1.26],[-L*.382,R*1.21],[-L/2,R*1.21]]);
  if(pan)fins(.25,.77,.19,.41,2.4,'chalk',.066);
  if(guide){fins(.812,.924,.805,.85,1.57,'steel');rail(.53,.43)}
  stripe(.604,.017,id==='b61'?'steel':'yellow');stripe(.42,.006,'steel');stripe(.233,.009,'ink',.766);rail(.5,.102,c)

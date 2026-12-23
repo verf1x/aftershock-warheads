@@ -1,0 +1,10 @@
+Layer0
+{
+ shader "standard.vfx"
+ g_flMetalness "0.24"
+ g_flModelTintAmount "1.0"
+ TextureColor "awpaint/aw_7efa90a8f5cc45.png"
+ TextureNormal "materials/default/default_normal.tga"
+ TextureRoughness "materials/default/default_rough.tga"
+ TextureAmbientOcclusion "materials/default/default_ao.tga"
+}

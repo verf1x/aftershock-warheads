@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "d50b7c0b-f47d-45e3-81f0-c3b959ae4191",
+    "__version": 2,
+    "Name": "GBU-38 JDAM",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "fa9955a8-f364-4dce-bf6f-44c16e5dbe28",
+        "__enabled": true,
+        "Model": "entity/airframes/gbu38.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "28d9459e-fa00-4414-ae36-9b300cf32024",
+        "__enabled": true,
+        "ArmDelay": 0.1,
+        "MaxDelay": 0,
+        "Timer": -1,
+        "Impact": 200,
+        "Life": 100,
+        "Rocket": false,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "blast",
+        "Radius": 2050,
+        "Power": 13000,
+        "Push": 1.742,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 0,
+        "Burn": 0,
+        "Shock": 1,
+        "WaveStep": 1000,
+        "WaveKick": 155
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

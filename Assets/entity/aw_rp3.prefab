@@ -1,0 +1,51 @@
+{
+  "RootObject": {
+    "__guid": "88834a95-8820-4025-8ad3-8827c95cb011",
+    "__version": 2,
+    "Name": "RP-3",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Components": [
+      {
+        "__type": "Sandbox.Prop",
+        "__guid": "5c6b04b1-2a70-45b6-883b-19e54afd559b",
+        "__enabled": true,
+        "Model": "entity/airframes/rp3.vmdl",
+        "Health": 100000
+      },
+      {
+        "__type": "ArcadeCharge",
+        "__guid": "b332609b-81fc-4f44-a48f-670b71f3f1f5",
+        "__enabled": true,
+        "ArmDelay": 0.5,
+        "MaxDelay": 2,
+        "Timer": -1,
+        "Impact": 200,
+        "Life": 20,
+        "Rocket": true,
+        "Ignition": 0,
+        "ManualOnly": false,
+        "Mode": "flight",
+        "Radius": 1200,
+        "Power": 2652,
+        "Push": 1.378,
+        "Pulses": 1,
+        "Interval": 0,
+        "Speed": 85,
+        "Burn": 5,
+        "Shock": 0.4,
+        "WaveStep": 1000,
+        "WaveKick": 690
+      }
+    ],
+    "Children": []
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

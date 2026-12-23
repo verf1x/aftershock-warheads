@@ -1,6 +1,6 @@
 var scene=Game.ActiveScene;
 var player=Player.FindLocalPlayer();
-if(!player.IsValid()||scene.Name!="Flatgrass")return "Start a disposable game on Flatgrass";
+if(!player.IsValid()||(scene.Name!="Flatgrass" && !scene.GetAllObjects(true).Any(o=>o.Name=="AW temporary test floor")))return "Start a disposable game on Flatgrass";
 var result=new List<string>();
 var profile=TypeLibrary.GetType("AWBlastWave").TargetType.GetMethod("StartAt");
 var timer=System.Diagnostics.Stopwatch.StartNew();
